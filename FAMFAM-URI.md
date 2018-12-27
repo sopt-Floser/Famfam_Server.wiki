@@ -1,5 +1,3 @@
-[TOC]
-
 # FAMFAM URI
 
 
