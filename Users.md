@@ -1,5 +1,4 @@
 # FAMFAM API
-#Uers
 
 ## 로그인
 
