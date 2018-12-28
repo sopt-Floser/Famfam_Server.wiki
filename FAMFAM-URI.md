@@ -89,12 +89,10 @@
 
 ## Anniversary
 
-| 메소드 | 경로                          | 설명                  |
-| ------ | ----------------------------- | --------------------- |
-| GET    | /anniversary                  | 기념일 전체 목록 조회 |
-| GET    | /anniversary/{anniversaryIdx} | 기념일 상세 조회      |
-| POST   | /anniversary                  | 기념일 추가           |
-| PUT    | /anniversary/{anniversaryIdx} | 기념일 수정           |
-| DELETE | /anniversary/{anniversaryIdx} | 기념일 삭제           |
+| 메소드 | 경로                           | 설명                  |
+| ------ | ------------------------------ | --------------------- |
+| GET    | /anniversary                   | 기념일 전체 목록 조회 |
+| POST   | /anniversary/{anniversaryType} | 기념일 추가           |
+| DELETE | /anniversary/{anniversaryIdx}  | 기념일 삭제           |
 
 
