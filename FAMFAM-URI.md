@@ -3,7 +3,6 @@
 
 
 
-
 ## User
 
 | 메소드 | 경로    | 설명           |
@@ -82,11 +81,9 @@
 | ------ | ----------------------------------------------- | ------------------------------------- |
 | GET    | /calendar?year={year}&month={month}             | 월별 일정 조회                        |
 | GET    | /calendar?year={year}&month={month}&date={date} | 하루의 일정 목록 조회                 |
-| POST   | /calendar/{type}                                | 개인/가족 일정 추가 (type값으로 구분) |
-| PUT    | /calendar/individual/{individualCalendarIdx}    | 개인 일정 수정                        |
-| DELETE | /calendar/individual/{individualCalendarIdx}    | 개인 일정 삭제                        |
-| PUT    | /calendar/family/{familyCalendarIdx}            | 가족 일정 수정                        |
-| DELETE | /calendar/family/{familyCalendarIdx}            | 가족 일정 삭제                        |
+| POST   | /calendar/{calendarType}                        | 개인/가족 일정 추가 (type값으로 구분) |
+| PUT    | /calendar/{calendarType}/{calendarIdx}          | 개인/가족 일정 수정                   |
+| DELETE | /calendar/{calendarType}/{calendarIdx}          | 개인/가족 일정 삭제                   |
 
 
 
@@ -99,4 +96,5 @@
 | POST   | /anniversary                  | 기념일 추가           |
 | PUT    | /anniversary/{anniversaryIdx} | 기념일 수정           |
 | DELETE | /anniversary/{anniversaryIdx} | 기념일 삭제           |
+
 
