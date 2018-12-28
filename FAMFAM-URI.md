@@ -1,4 +1,6 @@
+
 # FAMFAM URI
+
 
 
 
@@ -24,12 +26,12 @@
 
 ## Group
 
-| 메소드 | 경로               | 설명      |
-| ------ | ------------------ | --------- |
-| POST   | /groups            | 그룹 생성 |
-| POST   | /groups/{gorupIdx} | 그룹 참여 |
-| PUT    | /groups            | 그룹 수정 |
-| DELTE  | /gorups            | 그룹 삭제 |
+| 메소드 | 경로         | 설명      |
+| ------ | ------------ | --------- |
+| POST   | /groups      | 그룹 생성 |
+| POST   | /groups/join | 그룹 참여 |
+| PUT    | /groups      | 그룹 수정 |
+| DELTE  | /gorups      | 그룹 삭제 |
 
 
 
@@ -97,3 +99,4 @@
 | POST   | /anniversary                  | 기념일 추가           |
 | PUT    | /anniversary/{anniversaryIdx} | 기념일 수정           |
 | DELETE | /anniversary/{anniversaryIdx} | 기념일 삭제           |
+
