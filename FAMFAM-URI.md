@@ -36,14 +36,15 @@
 
 ## Content
 
-| 메소드 | 경로                                         | 설명                   |
-| ------ | -------------------------------------------- | ---------------------- |
-| GET    | /contents?offset={page_no}&limit={page_size} | 모든 컨텐츠 조회       |
-| GET    | /contents/{contentIdx}                       | 해당 컨텐츠 조회       |
-| POST   | /contents                                    | 해당 컨텐츠 작성       |
-| PUT    | /contents/{contentIdx}                       | 해당 컨텐츠 수정       |
-| DELTE  | /contents/{contentIdx}                       | 해당 컨텐츠 삭제       |
-| GET    | /contents/photos/{photoIdx}                  | 사진첩에서 게시글 조회 |
+| 메소드 | 경로                                      | 설명                   |
+| ------ | ----------------------------------------- | ---------------------- |
+| GET    | /contents?page={page_no}&size={page_size} | 모든 컨텐츠 조회       |
+| GET    | /contents/{contentIdx}                    | 해당 컨텐츠 조회       |
+| GET    | /contents/photos/{photoIdx}               | 사진첩에서 게시글 조회 |
+| POST   | /contents                                 | 해당 컨텐츠 작성       |
+| PUT    | /contents/{contentIdx}                    | 해당 컨텐츠 수정       |
+| DELTE  | /contents/{contentIdx}                    | 해당 컨텐츠 삭제       |
+
 
 
 
@@ -60,18 +61,19 @@
 
 ## Photo
 
-| 메소드 | 경로                                                      | 설명             |
-| ------ | --------------------------------------------------------- | ---------------- |
-| GET    | photos/users/{user_id}?offset={page_no}&limit={page_size} | 사진첩 조회      |
-| GET    | photos?offset={page_no}&limit={page_size}                 | 나의 사진첩 조회 |
+| 메소드 | 경로                                                     | 설명        |
+| ------ | -------------------------------------------------------- | ----------- |
+| GET    | photos?userIdx={userIdx}&page={page_no}&size={page_size} | 사진첩 조회 |
 
 
 
 ## Feel
 
-| 메소드 | 경로                               | 설명      |
-| ------ | ---------------------------------- | --------- |
-| POST   | /feel/{type}/contents/{contentIdx} | 감정 표현 |
+| 메소드 | 경로                               | 설명          |
+| ------ | ---------------------------------- | ------------- |
+| GET    | /feel/contents/{contentIdx}        | 감정표현 조회 |
+| POST   | /feel/{type}/contents/{contentIdx} | 감정표현 추가 |
+| DELETE | /feel/{feelIdx}                    | 감정표현 삭제 |
 
 
 
@@ -94,5 +96,3 @@
 | GET    | /anniversary                   | 기념일 전체 목록 조회 |
 | POST   | /anniversary/{anniversaryType} | 기념일 추가           |
 | DELETE | /anniversary/{anniversaryIdx}  | 기념일 삭제           |
-
-
