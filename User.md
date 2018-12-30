@@ -16,8 +16,8 @@ Content-Type : application/json
 
 ```json
 {
-    "id": "ididid",
-    "password":"12345"
+    "userId": "ididid",
+    "userPw":"12345"
 }
 ```
 
