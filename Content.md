@@ -133,8 +133,8 @@ Authorization: token
 ```json
 {
     "groupIdx":1,
-  	"contents":"내용",
-    "photo":file
+    "content":"내용",
+    "photos":file
 }
 ```
 
@@ -201,8 +201,8 @@ Authorization: token
 
 ```json
 {
-    "contents":"내용",
-    "photo":file
+    "content":"내용",
+    "photos":file
 }
 ```
 
