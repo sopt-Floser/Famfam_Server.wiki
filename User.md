@@ -154,7 +154,6 @@ Content-Type : application/json
     "userPhone":12345,
     "birthday":12345,
     "sexType":0
-
 }
 ```
 
@@ -234,9 +233,7 @@ Authorization: token
     "sextype":0,
     "statusMessage":"",
     "profilePhoto":file,
-    "backPhoto":file
-    
-   
+    "backPhoto":file  
 }
 ```
 
