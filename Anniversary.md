@@ -137,7 +137,7 @@ Authorization: token
 {
     "groupIdx":1
     "type":0,
-    "anniversaryName":"강아지생일",
+    "name":"강아지생일",
     "date":12/31
 }
 ```
