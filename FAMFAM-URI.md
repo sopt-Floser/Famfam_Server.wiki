@@ -79,8 +79,8 @@
 
 | 메소드 | 경로                                   | 설명                                  |
 | ------ | -------------------------------------- | ------------------------------------- |
-| GET    | /calendar/month/{date}                 | 월별 일정 조회                        |
-| GET    | /calendar/oneday/{date}                | 하루의 일정 목록 조회                 |
+| GET    | /calendar/month/{dateStr}                 | 월별 일정 조회                        |
+| GET    | /calendar/oneday/{dateStr}                | 하루의 일정 목록 조회                 |
 | POST   | /calendar/{calendarType}               | 개인/가족 일정 추가 (type값으로 구분) |
 | PUT    | /calendar/{calendarType}/{calendarIdx} | 개인/가족 일정 수정                   |
 | DELETE | /calendar/{calendarType}/{calendarIdx} | 개인/가족 일정 삭제                   |
