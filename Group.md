@@ -143,7 +143,7 @@ Authorization: token
 
 ```json
 {
-    "Groupphoto":file
+    "homePhoto":file
 }
 ```
 
