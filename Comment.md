@@ -78,8 +78,8 @@ Authorization: token
 {
     "contentIdx":1,
     "commentIdx":1,
-	"content":"내용",
-  	"Date":12/31
+    "content":"내용",
+    "createDate":12/31
 }
 ```
 
@@ -150,8 +150,8 @@ Authorization: token
 {
     "contentIdx":1,
     "commentIdx":1,
-	"content":"내용",
-  	"Date":12/31
+    "content":"내용",
+    "createDate":12/31
 }
 ```
 
