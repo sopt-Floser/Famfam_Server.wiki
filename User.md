@@ -29,7 +29,7 @@ Content-Type : application/json
 
 ```json
 {
-    "status":200,
+    "status": 200,
     "message": "로그인 성공 ",
     "data": {
         "token":""
@@ -41,7 +41,7 @@ Content-Type : application/json
 
 ```json
 {
-  "status":400,
+  "status": 400,
   "message": "로그인 실패",
   "data": null
 }
@@ -51,7 +51,7 @@ Content-Type : application/json
 
 ```json
 {
-  "status":600,
+  "status": 600,
   "message": "데이터베이스 에러",
   "data": null
 }
@@ -61,8 +61,8 @@ Content-Type : application/json
 
 ```
 {
-    "status":500,
-    "message":"서버 내부 에러",
+    "status": 500,
+    "message": "서버 내부 에러",
     "data": null
 }
 ```
