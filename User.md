@@ -148,12 +148,12 @@ Content-Type : application/json
 
 ```json
 {
-    "name":"",
-   	"Id":"",
-    "Password":"12345",
-    "Phonenumber":12345,
+    "userName":"",
+    "userId":"",
+    "userPw":"12345",
+    "userPhone":12345,
     "birthday":12345,
-    "sextype":0
+    "sexType":0
 
 }
 ```
