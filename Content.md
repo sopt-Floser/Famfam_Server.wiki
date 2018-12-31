@@ -1,4 +1,4 @@
-# content
+# Content
 
 ## 모든 컨텐츠 조회
 
@@ -21,7 +21,36 @@ Authorization: token
 {
     "status":200,
     "message": "모든 컨텐츠 조회 성공 ",
-    "data":null
+    "data":{[
+            {
+        "contentIdx":1,
+        "content":"hello",
+        "createdDate":"2018-12-31T00:00",
+        "commentCount":3,
+        "feelCount":3,
+        "userIdx":1,
+        "groupIdx":1
+    },
+            {
+        "contentIdx":2,
+        "content":"hello1",
+        "createdDate":"2018-12-31T00:00",
+        "commentCount":3,
+        "feelCount":3,
+        "userIdx":1,
+        "groupIdx":1
+    },
+            {
+        "contentIdx":3,
+        "content":"hello2",
+        "createdDate":"2018-12-31T00:00",
+        "commentCount":3,
+        "feelCount":3,
+        "userIdx":1,
+        "groupIdx":1
+    }
+            ]
+    }
 }
 ```
 
@@ -47,7 +76,7 @@ Authorization: token
 
 #### INTERNAL SERVER ERROR
 
-```
+```json
 {
     "status":500,
     "message":"서버 내부 에러",
@@ -68,7 +97,6 @@ Authorization: token
 ```http
 Content-Type : application/json
 Authorization: token
-
 ```
 
 ### 응답 바디 
@@ -79,7 +107,15 @@ Authorization: token
 {
     "status":200,
     "message": "해당 컨텐츠 조회 성공 성공 ",
-    "data":null
+    "data":{
+        "contentIdx":1,
+        "content":"hello",
+        "createdDate":"2018-12-31T00:00",
+        "commentCount":3,
+        "feelCount":3,
+        "userIdx":1,
+        "groupIdx":1
+    }
 }
 ```
 
@@ -105,7 +141,7 @@ Authorization: token
 
 #### INTERNAL SERVER ERROR
 
-```
+```json
 {
     "status":500,
     "message":"서버 내부 에러",
@@ -174,7 +210,7 @@ Authorization: token
 
 #### INTERNAL SERVER ERROR
 
-```
+```json
 {
     "status":500,
     "message":"서버 내부 에러",
@@ -201,8 +237,7 @@ Authorization: token
 
 ```json
 {
-    "content":"내용",
-    "photos":file
+    "content":"내용"
 }
 ```
 
@@ -242,7 +277,7 @@ Authorization: token
 
 #### INTERNAL SERVER ERROR
 
-```
+```json
 {
     "status":500,
     "message":"서버 내부 에러",
@@ -301,7 +336,7 @@ Authorization: token
 
 #### INTERNAL SERVER ERROR
 
-```
+```json
 {
     "status":500,
     "message":"서버 내부 에러",
@@ -334,7 +369,15 @@ Authorization: token
 {
     "status":200,
     "message": "사진첩에서 게시글 조회 성공 ",
-    "data":null
+    "data":{
+        "contentIdx":1,
+        "content":"hello",
+        "createdDate":"2018-12-31T00:00",
+        "commentCount":3,
+        "feelCount":3,
+        "userIdx":1,
+        "groupIdx":1
+    }
 }
 ```
 
@@ -360,12 +403,10 @@ Authorization: token
 
 #### INTERNAL SERVER ERROR
 
-```
+```json
 {
     "status":500,
     "message":"서버 내부 에러",
     "data": null
 }
-
 ```
-
