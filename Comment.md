@@ -23,7 +23,29 @@ Authorization: token
 {
     "status":200,
     "message": "모든 댓글 조회 성공 ",
-    "data":null
+    "data":[
+        {
+            "commentIdx":1,
+            "content":"hello",
+            "createdDate":"2018-12-31T00:00",
+            "contentIdx":1,
+            "userIdx":1
+        },
+        {
+            "commentIdx":2,
+            "content":"hello1",
+            "createdDate":"2018-12-31T00:00",
+            "contentIdx":1,
+            "userIdx":2
+        },
+        {
+            "commentIdx":3,
+            "content":"hello2",
+            "createdDate":"2018-12-31T00:00",
+            "contentIdx":1,
+            "userIdx":3
+        }
+    ]
 }
 ```
 
@@ -49,7 +71,7 @@ Authorization: token
 
 #### INTERNAL SERVER ERROR
 
-```
+```json
 {
     "status":500,
     "message":"서버 내부 에러",
@@ -76,10 +98,7 @@ Authorization: token
 
 ```json
 {
-    "contentIdx":1,
-    "commentIdx":1,
-    "content":"내용",
-    "createDate":12/31
+    "content":"내용"
 }
 ```
 
@@ -119,7 +138,7 @@ Authorization: token
 
 #### INTERNAL SERVER ERROR
 
-```
+```json
 {
     "status":500,
     "message":"서버 내부 에러",
@@ -128,8 +147,6 @@ Authorization: token
 ```
 
 
-
-## 
 
 ## 댓글 수정
 
@@ -148,10 +165,7 @@ Authorization: token
 
 ```json
 {
-    "contentIdx":1,
-    "commentIdx":1,
-    "content":"내용",
-    "createDate":12/31
+    "content":"내용"
 }
 ```
 
@@ -163,7 +177,7 @@ Authorization: token
 
 ```json
 {
-    "status":201,
+    "status":200,
     "message": "댓글 수정 성공 ",
     "data":null
 }
@@ -191,7 +205,7 @@ Authorization: token
 
 #### INTERNAL SERVER ERROR
 
-```
+```json
 {
     "status":500,
     "message":"서버 내부 에러",
@@ -252,7 +266,7 @@ Authorization: token
 
 #### INTERNAL SERVER ERROR
 
-```
+```json
 {
     "status":500,
     "message":"서버 내부 에러",
@@ -261,5 +275,3 @@ Authorization: token
 ```
 
 
-
-## 
