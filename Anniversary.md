@@ -39,9 +39,9 @@ Authorization: token
 
 ```json
 {
-  "status": 404,
-  "message": "기념일을 찾을 수 없습니다.",
-  "data": null
+    "status": 404,
+    "message": "기념일을 찾을 수 없습니다.",
+    "data": null
 }
 ```
 
@@ -49,9 +49,9 @@ Authorization: token
 
 ```json
 {
-  "status": 600,
-  "message": "데이터베이스 에러",
-  "data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -119,9 +119,9 @@ Authorization: token
 
 ```json
 {
-  "status":600,
-  "message": "데이터베이스 에러",
-  "data": null
+    "status":600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -168,9 +168,9 @@ Authorization: token
 
 ```json
 {
-  "status": 404,
-  "message": "기념일을 찾을 수 없습니다.",
-  "data": null
+    "status": 404,
+    "message": "기념일을 찾을 수 없습니다.",
+    "data": null
 }
 ```
 
@@ -178,9 +178,9 @@ Authorization: token
 
 ```json
 {
-  "status":600,
-  "message": "데이터베이스 에러",
-  "data": null
+    "status":600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
