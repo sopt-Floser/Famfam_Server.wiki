@@ -1,10 +1,10 @@
-# Anniversary
+# Calendar
 
-## 기념일 전체 목록 조회
+## 월별 일정 조회
 
-| 메소드 | 경로         | 설명                  |
-| ------ | ------------ | --------------------- |
-| GET    | /anniversary | 기념일 전체 목록 조회 |
+| 메소드 | 경로                      | 설명           |
+| ------ | ------------------------- | -------------- |
+| GET    | /calendar/month/{dateStr} | 월별 일정 조회 |
 
 ### 요청헤더
 
@@ -17,30 +17,22 @@ Authorization: token
 
 ### 응답 바디 
 
-#### 기념일 전체 목록 조회 성공
+#### 월별 일정 조회 성공
 
 ```json
 {
     "status": 200,
-    "message": "기념일 조회 성공",
-    "data": [
-        {
-            "anniversaryIdx": 1,
-            "content": "지은님의 생일",
-            "date": "1996-09-09T00:00:00",
-            "anniversaryType": 1,
-            "groupIdx": 1
-        }
-    ]
+    "message": "일정 조회 성공",
+    "data": null
 }
 ```
 
-#### 기념일 전체 목록 조회 실패
+#### 월별 일정 조회 실패
 
 ```json
 {
     "status": 404,
-    "message": "기념일을 찾을 수 없습니다.",
+    "message": "일정을 찾을 수 없습니다.",
     "data": null
 }
 ```
@@ -60,18 +52,77 @@ Authorization: token
 ```
 {
     "status": 500,
-    "message":"서버 내부 에러",
+    "message": "서버 내부 에러",
     "data": null
 }
 ```
 
 
 
-## 기념일 추가
+## 일별 일정 조회
 
-| 메소드 | 경로               | 설명        |
-| ------ | ------------------ | ----------- |
-| POST   | /{anniversaryType} | 기념일 추가 |
+| 메소드 | 경로                       | 설명           |
+| ------ | -------------------------- | -------------- |
+| GET    | /calendar/oneday/{dateStr} | 일별 일정 조회 |
+
+### 요청헤더
+
+```http
+Content-Type :application/json 
+Authorization: token
+```
+
+
+
+### 응답 바디 
+
+#### 일별 일정 조회 성공
+
+```json
+{
+    "status": 200,
+    "message": "일정 조회 성공",
+    "data": null
+}
+```
+
+#### 일별 일정 조회 실패
+
+```json
+{
+    "status": 404,
+    "message": "일정을 찾을 수 없습니다.",
+    "data": null
+}
+```
+
+#### DB 에러
+
+```json
+{
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
+}
+```
+
+#### INTERNAL SERVER ERROR
+
+```
+{
+    "status": 500,
+    "message": "서버 내부 에러",
+    "data": null
+}
+```
+
+
+
+## 개인/ 가족 일정 추가
+
+| 메소드 | 경로                     | 설명                                          |
+| ------ | ------------------------ | --------------------------------------------- |
+| POST   | /calendar/{calendarType} | 개인/가족 일정 추가 (calendarType값으로 구분) |
 
 ### 요청헤더
 
@@ -84,33 +135,34 @@ Authorization: token
 
 ```json
 {
-    "content": "지은님의 생일",
-    "date": "1996-09-09T00:00:00",
-    "groupIdx": 1
+	"startDate": "2018-12-31T00:00",
+	"endDate": "2019-01-01T00:00",
+	"content": "새해복 많이 받으세요.",
+	"returningTime": 2,
+	"dinner": 1
 }
-
 ```
 
 
 
 ### 응답 바디 
 
-#### 기념일 추가 성공
+#### 일정 추가 성공
 
 ```json
 {
     "status": 200,
-    "message": "기념일 추가 성공",
+    "message": "일정 추가 성공",
     "data": null
 }
 ```
 
-#### 잘못된 기념일 타입
+#### 잘못된 일정 타입
 
 ```json
 {
     "status": 404,
-    "message": "잘못된 기념일 타입입니다.",
+    "message": "잘못된 일정 타입입니다.",
     "data": null
 }
 ```
@@ -119,7 +171,7 @@ Authorization: token
 
 ```json
 {
-    "status":600,
+    "status": 600,
     "message": "데이터베이스 에러",
     "data": null
 }
@@ -129,19 +181,100 @@ Authorization: token
 
 ```
 {
-    "status":500,
-    "message":"서버 내부 에러",
+    "status": 500,
+    "message": "서버 내부 에러",
     "data": null
 }
 ```
 
 
 
-## 기념일 삭제
+## 개인/가족 일정 수정
 
-| 메소드 | 경로                          | 설명        |
-| ------ | ----------------------------- | ----------- |
-| DELETE | /anniversary/{anniversaryIdx} | 기념일 삭제 |
+| 메소드 | 경로                                   | 설명                |
+| ------ | -------------------------------------- | ------------------- |
+| PUT    | /calendar/{calendarType}/{calendarIdx} | 개인/가족 일정 수정 |
+
+### 요청헤더
+
+```http
+Content-Type :application/json 
+Authorization: token
+```
+
+### 요청 바디
+
+```json
+{
+	"startDate": "2018-12-31T00:00",
+	"endDate": "2019-01-01T00:00",
+	"content": "새해복 많이 받으세요.",
+	"returningTime": 2,
+	"dinner": 1
+}
+```
+
+
+
+### 응답 바디 
+
+#### 일정 수정 성공
+
+```json
+{
+    "status": 200,
+    "message": "일정 수정 성공",
+    "data": null
+}
+```
+
+#### 잘못된 일정 타입
+
+```json
+{
+    "status": 404,
+    "message": "잘못된 일정 타입입니다.",
+    "data": null
+}
+```
+
+#### 존재하지 않는 일정
+
+```json
+{
+    "status": 404,
+    "message": "일정을 찾을 수 없습니다.",
+    "data": null
+}
+```
+
+#### DB 에러
+
+```json
+{
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
+}
+```
+
+#### INTERNAL SERVER ERROR
+
+```
+{
+    "status": 500,
+    "message": "서버 내부 에러",
+    "data": null
+}
+```
+
+
+
+## 개인/가족 일정 삭제 
+
+| 메소드 | 경로                                   | 설명                |
+| ------ | -------------------------------------- | ------------------- |
+| DELETE | /calendar/{calendarType}/{calendarIdx} | 개인/가족 일정 삭제 |
 
 ### 요청헤더
 
@@ -154,22 +287,32 @@ Authorization: token
 
 ### 응답 바디 
 
-#### 기념일 삭제 성공
+#### 일정 삭제 성공
 
 ```json
 {
     "status": 200,
-    "message": "기념일 삭제 성공",
+    "message": "일정 삭제 성공",
     "data": null
 }
 ```
 
-#### 존재하지 않는 기념일
+#### 잘못된 일정 타입
 
 ```json
 {
     "status": 404,
-    "message": "기념일을 찾을 수 없습니다.",
+    "message": "잘못된 일정 타입입니다.",
+    "data": null
+}
+```
+
+#### 존재하지 않는 일정
+
+```json
+{
+    "status": 404,
+    "message": "일정을 찾을 수 없습니다.",
     "data": null
 }
 ```
@@ -178,7 +321,7 @@ Authorization: token
 
 ```json
 {
-    "status":600,
+    "status": 600,
     "message": "데이터베이스 에러",
     "data": null
 }
@@ -193,3 +336,4 @@ Authorization: token
     "data": null
 }
 ```
+
