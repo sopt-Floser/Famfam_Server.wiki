@@ -57,10 +57,10 @@ Authorization: token
 
 #### INTERNAL SERVER ERROR
 
-```
+```json
 {
     "status": 500,
-    "message":"서버 내부 에러",
+    "message": "서버 내부 에러",
     "data": null
 }
 ```
@@ -105,7 +105,7 @@ Authorization: token
 }
 ```
 
-####  잘못된 기념일 타입
+#### 잘못된 기념일 타입
 
 ```json
 {
@@ -119,7 +119,7 @@ Authorization: token
 
 ```json
 {
-    "status":600,
+    "status": 600,
     "message": "데이터베이스 에러",
     "data": null
 }
@@ -127,10 +127,10 @@ Authorization: token
 
 #### INTERNAL SERVER ERROR
 
-```
+```json
 {
-    "status":500,
-    "message":"서버 내부 에러",
+    "status": 500,
+    "message": "서버 내부 에러",
     "data": null
 }
 ```
@@ -178,7 +178,7 @@ Authorization: token
 
 ```json
 {
-    "status":600,
+    "status": 600,
     "message": "데이터베이스 에러",
     "data": null
 }
@@ -186,10 +186,10 @@ Authorization: token
 
 #### INTERNAL SERVER ERROR
 
-```
+```json
 {
-    "status":500,
-    "message":"서버 내부 에러",
+    "status": 500,
+    "message": "서버 내부 에러",
     "data": null
 }
 ```
