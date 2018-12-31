@@ -49,7 +49,7 @@ Authorization: token
 
 #### INTERNAL SERVER ERROR
 
-```
+```json
 {
     "status": 500,
     "message": "서버 내부 에러",
@@ -108,7 +108,7 @@ Authorization: token
 
 #### INTERNAL SERVER ERROR
 
-```
+```json
 {
     "status": 500,
     "message": "서버 내부 에러",
@@ -179,7 +179,7 @@ Authorization: token
 
 #### INTERNAL SERVER ERROR
 
-```
+```json
 {
     "status": 500,
     "message": "서버 내부 에러",
@@ -260,7 +260,7 @@ Authorization: token
 
 #### INTERNAL SERVER ERROR
 
-```
+```json
 {
     "status": 500,
     "message": "서버 내부 에러",
@@ -329,10 +329,10 @@ Authorization: token
 
 #### INTERNAL SERVER ERROR
 
-```
+```json
 {
-    "status":500,
-    "message":"서버 내부 에러",
+    "status": 500,
+    "message": "서버 내부 에러",
     "data": null
 }
 ```
