@@ -85,8 +85,8 @@ Authorization: token
 ```json
 {
     "content": "지은님의 생일",
-	"date": "1996-09-09T00:00:00",
-	"groupIdx": 1
+    "date": "1996-09-09T00:00:00",
+    "groupIdx": 1
 }
 
 ```
