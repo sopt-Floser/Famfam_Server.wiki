@@ -46,7 +46,15 @@ Authorization: token
                 "userIdx": 1
             }
         ],
-        "anniversary": []
+        "anniversary": [
+            {
+                "anniversaryIdx": 1,
+                "content": "막내님의 생일",
+                "date": "2018-12-09T00:00:00",
+                "anniversaryType": 1,
+                "groupIdx": 1
+            }
+        ]
     }
 }
 ```
