@@ -23,7 +23,31 @@ Authorization: token
 {
     "status": 200,
     "message": "일정 조회 성공",
-    "data": null
+    "data": {
+        "individual": [
+            {
+                "calendarIdx": 1,
+                "startDate": "2018-12-29T00:00:00",
+                "endDate": "2018-12-29T00:00:00",
+                "allDate": "[2018-12-29T00:00]",
+                "content": "개인 일정 Test",
+                "returningTime": 1,
+                "dinner": 1,
+                "userIdx": 1
+            }
+        ],
+        "family": [
+            {
+                "calendarIdx": 1,
+                "startDate": "2018-12-29T00:00:00",
+                "endDate": "2019-01-04T00:00:00",
+                "allDate": "[2018-12-29T00:00, 2018-12-30T00:00, 2018-12-31T00:00, 2019-01-01T00:00, 2019-01-02T00:00, 2019-01-03T00:00, 2019-01-04T00:00]",
+                "content": "가족 일정 Test",
+                "userIdx": 1
+            }
+        ],
+        "anniversary": []
+    }
 }
 ```
 
@@ -82,7 +106,20 @@ Authorization: token
 {
     "status": 200,
     "message": "일정 조회 성공",
-    "data": null
+    "data": {
+        "individual": [],
+        "family": [
+            {
+                "calendarIdx": 1,
+                "startDate": "2018-12-29T00:00:00",
+                "endDate": "2019-01-04T00:00:00",
+                "allDate": "[2018-12-29T00:00, 2018-12-30T00:00, 2018-12-31T00:00, 2019-01-01T00:00, 2019-01-02T00:00, 2019-01-03T00:00, 2019-01-04T00:00]",
+                "content": "가족 일정 Test",
+                "userIdx": 1
+            }
+        ],
+        "anniversary": []
+    }
 }
 ```
 
@@ -336,4 +373,3 @@ Authorization: token
     "data": null
 }
 ```
-
