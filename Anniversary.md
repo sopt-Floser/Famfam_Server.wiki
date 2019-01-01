@@ -29,7 +29,14 @@ Authorization: token
             "content": "지은님의 생일",
             "date": "1996-09-09T00:00:00",
             "anniversaryType": 1,
-            "groupIdx": 1
+            "groupIdx": 2
+        },
+        {
+            "anniversaryIdx": 2,
+            "content": "늦둥이님의 생일",
+            "date": "2018-12-09T00:00:00",
+            "anniversaryType": 1,
+            "groupIdx": 2
         }
     ]
 }
@@ -86,7 +93,7 @@ Authorization: token
 {
     "content": "지은님의 생일",
     "date": "1996-09-09T00:00:00",
-    "groupIdx": 1
+    "groupIdx": 2
 }
 
 ```
