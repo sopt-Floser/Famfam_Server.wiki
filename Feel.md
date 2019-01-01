@@ -31,7 +31,7 @@ Authorization: token
 }
 ```
 
-#### 감정 표현  실패
+#### 감정 표현 조회 실패
 
 ```json
 {
