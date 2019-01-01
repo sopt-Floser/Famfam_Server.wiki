@@ -20,7 +20,7 @@ Content-Type : application/json
     "userId":"tnwjddl1258",
     "userPw":"rnrn45",
     "userPhone":"01062975008",
-    "birthday":1995-05-31T00:00,
+    "birthday":"1995-05-31T00:00",
     "sexType":0
 }
 ```
