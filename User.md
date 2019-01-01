@@ -90,7 +90,7 @@ Content-Type : application/json
 ```json
 {
     "userId": "tnwjddl1258",
-    "userPw":""rnrn45
+    "userPw":"rnrn45"
 }
 ```
 
