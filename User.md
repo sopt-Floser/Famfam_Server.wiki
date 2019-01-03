@@ -311,7 +311,7 @@ Authorization: token
 ### 요청헤더
 
 ```http
-Content-type: multipart/form
+Content-type: application/json
 Authorization: token
 ```
 
@@ -389,7 +389,7 @@ Authorization: token
 ### 요청헤더
 
 ```http
-Content-type: multipart/form
+Content-type: application/json
 Authorization: token
 ```
 
