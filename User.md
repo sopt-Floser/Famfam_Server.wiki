@@ -114,11 +114,71 @@ Content-Type : application/json
 
 ```json
 {
-    "timestamp": "2018-12-31T17:05:05.247+0000",
-    "status": 415,
-    "error": "Unsupported Media Type",
-    "message": "Content type 'application/x-www-form-urlencoded;charset=UTF-8' not supported",
-    "path": "/login"
+    "status": 400,
+    "message": "로그인 실패",
+    "data":null
+}
+```
+
+#### DB 에러
+
+```json
+{
+  "status": 600,
+  "message": "데이터베이스 에러",
+  "data": null
+}
+```
+
+#### INTERNAL SERVER ERROR
+
+```
+{
+    "status": 500,
+    "message": "서버 내부 에러",
+    "data": null
+}
+```
+
+
+
+## 자동 로그인
+
+| 메소드 | 경로   | 설명        |
+| ------ | ------ | ----------- |
+| POST   | /login | 자동 로그인 |
+
+### 요청헤더
+
+```http
+Content-Type : application/json
+Authorization: token
+```
+
+
+
+### 응답 바디 
+
+#### 로그인 성공
+
+```json
+{
+     "status": 200,
+    "message": "로그인 성공",
+    "data": {
+        "token": 			"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJGQU1GQU0iLCJ1c2VyX2lkeCI6M30.EOYarH0M2a8G5YnJvN9sDrXHYDlvj9lri81lFOaQ7nY"
+        
+    }
+}
+```
+
+#### 로그인 실패
+
+```json
+{
+    "status": 400,
+    "message": "로그인 실패",
+    "data":null
 }
 ```
 
@@ -376,6 +436,7 @@ Authorization: token
     "message":"서버 내부 에러",
     "data": null
 }
+
 ```
 
 
@@ -444,6 +505,7 @@ Authorization: token
     "message":"서버 내부 에러",
     "data": null
 }
+
 ```
 
 
@@ -513,6 +575,7 @@ Authorization: token
     "message":"서버 내부 에러",
     "data": null
 }
+
 ```
 
 
