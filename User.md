@@ -16,11 +16,11 @@ Content-Type : application/json
 
 ```json
 {
-    "userName":"sj",
-    "userId":"tnwjddl1258",
+    "userName":"sujung",
+    "userId":"tnwjddl",
     "userPw":"rnrn45",
     "userPhone":"01062975008",
-    "birthday":"1995-05-31T00:00",
+    "birthday":1995-05-31T00:00,
     "sexType":0
 }
 ```
@@ -89,8 +89,8 @@ Content-Type : application/json
 
 ```json
 {
-    "userId": "tnwjddl1258",
-    "userPw":"rnrn45"
+    "userId": "tnwjddl",
+    "userPw":""rnrn45
 }
 ```
 
@@ -144,8 +144,6 @@ Content-Type : application/json
 
 
 
-
-
 ## 회원 조회 
 
 | 메소드 | 경로   | 설명           |
@@ -168,14 +166,15 @@ Authorization: token
     "status":200,
     "message": "회원 정보 조회 성공 ",
     "data":{
-        "u_id": 2,
-        "u_name": "sj",
-        "u_phone":"01062975008",
-        "u_birthday":"1995-05-31T00:00",
-        "u_status":"Hi",
-        "u_profile": "",
-        "u_back":"",
-        "auth": true
+        "userId": "tnwjddl",
+        "userName": "sujung",
+        "userPhone": "01062975008",
+        "birthday": "1995-05-31T00:00:00",
+        "sexType": 0,
+        "statusMessage": null,
+        "profilePhoto": null,
+        "backPhoto": null,
+        "groupIdx": 0
 
     }
 }
@@ -215,11 +214,13 @@ Authorization: token
 
 
 
+## 
+
 ## 회원정보 수정
 
-| 메소드 | 경로             | 설명           |
-| ------ | ---------------- | -------------- |
-| PUT    | /users/{userIdx} | 회원 정보 수정 |
+| 메소드 | 경로   | 설명           |
+| ------ | ------ | -------------- |
+| PUT    | /users | 회원 정보 수정 |
 
 
 
@@ -236,7 +237,7 @@ Authorization: token
 
 ```json
 {
-    "userName":"ksj",
+    "userName":"Kangsujung",
     "birthday":1995-05-31T00:00,
     "userPhone":"01062975008",
     "sextype":0,
@@ -253,18 +254,9 @@ Authorization: token
 
 ```json
 {
-  "status":200,
-  "message": "회원 정보 수정 성공",
-    "data": {
-        "u_id": 2,
-        "u_name": "ksj",
-        "u_phone":"01062975008",
-        "u_birthday":"1995-05-31T00:00",
-       	"u_status":"Hi",
-        "u_profile": "",
-        "u_back":""
-        "auth": true
-    }
+  	"status":204,
+    "message": "회원 정보 수정 성공",
+    "data": null
 }
 ```
 
@@ -310,11 +302,157 @@ Authorization: token
 
 
 
+## 비밀번호 확인
+
+| 메소드 | 경로            | 설명          |
+| ------ | --------------- | ------------- |
+| POST   | /users/password | 비밀번호 확인 |
+
+### 요청헤더
+
+```http
+Content-type: multipart/form
+Authorization: token
+```
+
+### 요청 바디 
+
+- 요청하지 않은 값은 자동으로 이전 값으로 반영 
+
+```json
+{
+    "userPw":"rnrn45"
+    
+}
+```
+
+### 응답 바디
+
+#### 비밀번호 일치
+
+```json
+{
+  	"status":200,
+    "message": "비밀번호가 일치합니다.",
+    "data": null
+}
+```
+
+#### 비밀번호 불일치
+
+```json
+{
+  "status":401,
+  "message": "비밀번호가 틀렸습니다.",
+  "data": null
+}
+```
+
+#### 인증 실패
+
+```json
+{
+  "status":404,
+  "message": "회원을 찾을 수 없습니다.",
+  "data": null
+}
+```
+
+#### DB에러
+
+```json
+{
+  "status":600,
+  "message": "데이터베이스 에러",
+  "data": null
+}
+```
+
+#### INTERNAL SERVER ERROR
+
+```
+{
+    "status":500,
+    "message":"서버 내부 에러",
+    "data": null
+}
+```
+
+
+
+## 비밀번호 수정
+
+| 메소드 | 경로            | 설명          |
+| ------ | --------------- | ------------- |
+| PUT    | /users/password | 비밀번호 수정 |
+
+### 요청헤더
+
+```http
+Content-type: multipart/form
+Authorization: token
+```
+
+### 요청 바디 
+
+- 요청하지 않은 값은 자동으로 이전 값으로 반영 
+
+```json
+{
+    "userPw":"rkdrkd12"
+    
+}
+```
+
+### 응답 바디
+
+#### 비밀번호 수정 성공
+
+```json
+{
+  	"status":204,
+    "message": "비밀번호 수정 성공",
+    "data": null
+}
+```
+
+#### 인증 실패
+
+```json
+{
+  "status":404,
+  "message": "회원을 찾을 수 없습니다.",
+  "data": null
+}
+```
+
+#### DB에러
+
+```json
+{
+  "status":600,
+  "message": "데이터베이스 에러",
+  "data": null
+}
+```
+
+#### INTERNAL SERVER ERROR
+
+```
+{
+    "status":500,
+    "message":"서버 내부 에러",
+    "data": null
+}
+```
+
+
+
 ## 회원 탈퇴
 
-| 메소드 | 경로             | 설명      |
-| ------ | ---------------- | --------- |
-| DELETE | /users/{userIdx} | 회원 탈퇴 |
+| 메소드 | 경로   | 설명      |
+| ------ | ------ | --------- |
+| DELETE | /users | 회원 탈퇴 |
 
 
 
@@ -376,3 +514,44 @@ Authorization: token
     "data": null
 }
 ```
+
+
+
+## 로그 아웃
+
+| 메소드 | 경로    | 설명       |
+| ------ | ------- | ---------- |
+| POST   | /logout | 로그아웃 * |
+
+### 요청헤더
+
+```http
+Content-type: application/json
+Authorization: token
+```
+
+
+
+### 응답 바디
+
+#### 로그아웃 성공
+
+```json
+{
+  	"status":200,
+    "message":"로그아웃 성공",
+    "data": null
+}
+```
+
+#### 인증 실패
+
+```json
+{
+  "status":401,
+  "message": "인증 실패",
+  "data": null
+}
+```
+
+#### 
