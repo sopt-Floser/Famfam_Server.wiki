@@ -70,8 +70,8 @@ Authorization: token
 | endDate         | LocalDateTime | Required | 개인/가족 일정 종료일                                        |
 | allDate         | String        | Required | 개인/가족 일정 모든 날짜                                     |
 | content         | String        | Required | 개인/가족 일정, 기념일 내용                                  |
-| returningTime   | Int           | Optional | 개인 일정 귀가 시간<br />10시 이전 1 / 10시~12시 2 / 12시 이후 3 |
-| dinner          | Int           | Optional | 개인 일정 저녁 식사 여부<br />함께 식사 1 / 따로 식사 2      |
+| returningTime   | Int           | Optional | 개인 일정 귀가 시간<br />10시 이전 1 / 10시~12시 2 / <br />12시 이후 3 / 미설정 0 |
+| dinner          | Int           | Optional | 개인 일정 저녁 식사 여부<br />함께 식사 1 / 따로 식사 2 / 미설정 0 |
 | userIdx         | Int           | Required | 개인/가족 일정 사용자 index                                  |
 | anniversaryIdx  | Int           | Required | 기념일 index                                                 |
 | date            | LocalDateTime | Required | 기념일 날짜                                                  |
@@ -274,11 +274,11 @@ Authorization: token
 
 ```json
 {
-	"startDate": "2018-12-31T00:00",
-	"endDate": "2019-01-01T00:00",
-	"content": "새해복 많이 받으세요.",
-	"returningTime": 2,
-	"dinner": 1
+    "startDate": "2018-12-31T00:00",
+    "endDate": "2019-01-01T00:00",
+    "content": "새해복 많이 받으세요.",
+    "returningTime": 2,
+    "dinner": 1
 }
 ```
 
@@ -287,8 +287,8 @@ Authorization: token
 | startDate     | String | Required | 개인/가족 일정 시작일                                        |
 | endDate       | String | Required | 개인/가족 일정 종료일                                        |
 | content       | String | Required | 개인/가족 일정 내용                                          |
-| returningTime | Int    | Optional | 개인 일정 귀가 시간<br />10시 이전 1 / 10시~12시 2 / 12시 이후 3 |
-| dinner        | Int    | Optional | 개인 일정 저녁 식사 여부<br />함께 식사 1 / 따로 식사 2      |
+| returningTime | Int    | Optional | 개인 일정 귀가 시간<br />10시 이전 1 / 10시~12시 2 / <br />12시 이후 3 / 미설정 0 |
+| dinner        | Int    | Optional | 개인 일정 저녁 식사 여부<br />함께 식사 1 / 따로 식사 2 / 미설정 0 |
 
 #### 
 
@@ -360,11 +360,11 @@ Authorization: token
 
 ```json
 {
-	"startDate": "2018-12-31T00:00",
-	"endDate": "2019-01-01T00:00",
-	"content": "새해복 많이 받으세요.",
-	"returningTime": 2,
-	"dinner": 1
+    "startDate": "2018-12-31T00:00",
+    "endDate": "2019-01-01T00:00",
+    "content": "새해복 많이 받으세요.",
+    "returningTime": 2,
+    "dinner": 1
 }
 ```
 
@@ -373,8 +373,8 @@ Authorization: token
 | startDate     | String | Required | 개인/가족 일정 시작일                                        |
 | endDate       | String | Required | 개인/가족 일정 종료일                                        |
 | content       | String | Required | 개인/가족 일정 내용                                          |
-| returningTime | Int    | Optional | 개인 일정 귀가 시간<br />10시 이전 1 / 10시~12시 2 / 12시 이후 3 |
-| dinner        | Int    | Optional | 개인 일정 저녁 식사 여부<br />함께 식사 1 / 따로 식사 2      |
+| returningTime | Int    | Optional | 개인 일정 귀가 시간<br />10시 이전 1 / 10시~12시 2 / <br />12시 이후 3 / 미설정 0 |
+| dinner        | Int    | Optional | 개인 일정 저녁 식사 여부<br />함께 식사 1 / 따로 식사 2 / 미설정 0 |
 
 #### 
 
