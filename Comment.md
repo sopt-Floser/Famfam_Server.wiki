@@ -1,15 +1,14 @@
 # Comment
 
-## 모든 댓글 조회
+## 댓글 조회
 
-| 메소드 | 경로                            | 설명          |
-| ------ | ------------------------------- | ------------- |
-| GET    | /comments/contents/{contentIdx} | 모든 댓글조회 |
+| 메소드 | 경로                            | 설명                       |
+| ------ | ------------------------------- | -------------------------- |
+| GET    | /comments/contents/{contentIdx} | 해당 게시글 모든 댓글 조회 |
 
 ### 요청헤더
 
 ```http
-Content-Type :application/json
 Authorization: token
 ```
 
@@ -21,29 +20,22 @@ Authorization: token
 
 ```json
 {
-    "status":200,
-    "message": "모든 댓글 조회 성공 ",
-    "data":[
+    "status": 200,
+    "message": "댓글 조회 성공",
+    "data": [
         {
-            "commentIdx":1,
-            "content":"hello",
-            "createdDate":"2018-12-31T00:00",
-            "contentIdx":1,
-            "userIdx":1
+            "commentIdx": 1,
+            "content": "댓글내용1",
+            "createdDate": "2019-01-04T22:44:27",
+            "contentIdx": 2,
+            "userIdx": 1
         },
         {
-            "commentIdx":2,
-            "content":"hello1",
-            "createdDate":"2018-12-31T00:00",
-            "contentIdx":1,
-            "userIdx":2
-        },
-        {
-            "commentIdx":3,
-            "content":"hello2",
-            "createdDate":"2018-12-31T00:00",
-            "contentIdx":1,
-            "userIdx":3
+            "commentIdx": 2,
+            "content": "댓글내용2",
+            "createdDate": "2019-01-04T22:45:53",
+            "contentIdx": 2,
+            "userIdx": 1
         }
     ]
 }
@@ -53,9 +45,9 @@ Authorization: token
 
 ```json
 {
-  "status":400,
-  "message": "모든 댓글 조회 실패",
-  "data": null
+  	"status": 400,
+  	"message": "댓글 조회 실패",
+  	"data": null
 }
 ```
 
@@ -63,9 +55,9 @@ Authorization: token
 
 ```json
 {
-  "status":600,
-  "message": "데이터베이스 에러",
-  "data": null
+  	"status": 600,
+  	"message": "데이터베이스 에러",
+  	"data": null
 }
 ```
 
@@ -73,11 +65,12 @@ Authorization: token
 
 ```json
 {
-    "status":500,
-    "message":"서버 내부 에러",
+    "status": 500,
+    "message": "서버 내부 에러",
     "data": null
 }
 ```
+
 
 
 ## 이번주 댓글 수 조회
@@ -101,10 +94,10 @@ Authorization: token
 
 ```json
 {
-    "status":200,
-    "message": "댓글 조회 성공 ",
-    "data":{
-        "count":1
+    "status": 200,
+    "message": "댓글 조회 성공",
+    "data": {
+        "count": 1
     }
 }
 ```
@@ -113,7 +106,7 @@ Authorization: token
 
 ```json
 {
-  "status":400,
+  "status": 400,
   "message": "댓글 조회 실패",
   "data": null
 }
@@ -123,9 +116,9 @@ Authorization: token
 
 ```json
 {
-  "status":600,
-  "message": "데이터베이스 에러",
-  "data": null
+  	"status": 600,
+  	"message": "데이터베이스 에러",
+  	"data": null
 }
 ```
 
@@ -133,8 +126,8 @@ Authorization: token
 
 ```json
 {
-    "status":500,
-    "message":"서버 내부 에러",
+    "status": 500,
+    "message": "서버 내부 에러",
     "data": null
 }
 ```
@@ -158,7 +151,7 @@ Authorization: token
 
 ```json
 {
-    "content":"내용"
+    "content": "내용"
 }
 ```
 
@@ -170,9 +163,9 @@ Authorization: token
 
 ```json
 {
-    "status":201,
-    "message": "댓글 등록 성공 ",
-    "data":null
+    "status": 201,
+    "message": "댓글 등록 성공",
+    "data": null
 }
 ```
 
@@ -180,9 +173,9 @@ Authorization: token
 
 ```json
 {
-  "status":400,
-  "message": "댓글 등록 실패",
-  "data": null
+  	"status": 400,
+  	"message": "댓글 등록 실패",
+  	"data": null
 }
 ```
 
@@ -190,9 +183,9 @@ Authorization: token
 
 ```json
 {
-  "status":600,
-  "message": "데이터베이스 에러",
-  "data": null
+  	"status": 600,
+  	"message": "데이터베이스 에러",
+  	"data": null
 }
 ```
 
@@ -200,8 +193,8 @@ Authorization: token
 
 ```json
 {
-    "status":500,
-    "message":"서버 내부 에러",
+    "status": 500,
+    "message": "서버 내부 에러",
     "data": null
 }
 ```
@@ -225,7 +218,7 @@ Authorization: token
 
 ```json
 {
-    "content":"내용"
+    "content": "내용"
 }
 ```
 
@@ -237,9 +230,9 @@ Authorization: token
 
 ```json
 {
-    "status":200,
-    "message": "댓글 수정 성공 ",
-    "data":null
+    "status": 200,
+    "message": "댓글 수정 성공",
+    "data": null
 }
 ```
 
@@ -247,9 +240,9 @@ Authorization: token
 
 ```json
 {
-  "status":400,
-  "message": "댓글 수정 실패",
-  "data": null
+  	"status": 400,
+  	"message": "댓글 수정 실패",
+  	"data": null
 }
 ```
 
@@ -257,9 +250,9 @@ Authorization: token
 
 ```json
 {
-  "status":600,
-  "message": "데이터베이스 에러",
-  "data": null
+  	"status": 600,
+  	"message": "데이터베이스 에러",
+  	"data": null
 }
 ```
 
@@ -267,15 +260,13 @@ Authorization: token
 
 ```json
 {
-    "status":500,
-    "message":"서버 내부 에러",
+    "status": 500,
+    "message": "서버 내부 에러",
     "data": null
 }
 ```
 
 
-
-## 
 
 ## 댓글 삭제 
 
@@ -286,7 +277,6 @@ Authorization: token
 ### 요청헤더
 
 ```http
-Content-Type :application/json
 Authorization: token
 ```
 
@@ -298,9 +288,9 @@ Authorization: token
 
 ```json
 {
-    "status":200,
-    "message": "댓글 삭제 성공 ",
-    "data":null
+    "status": 200,
+    "message": "댓글 삭제 성공",
+    "data": null
 }
 ```
 
@@ -308,9 +298,9 @@ Authorization: token
 
 ```json
 {
-  "status":400,
-  "message": "댓글 삭제 실패",
-  "data": null
+  	"status": 400,
+  	"message": "댓글 삭제 실패",
+  	"data": null
 }
 ```
 
@@ -318,9 +308,9 @@ Authorization: token
 
 ```json
 {
-  "status":600,
-  "message": "데이터베이스 에러",
-  "data": null
+  	"status": 600,
+  	"message": "데이터베이스 에러",
+  	"data": null
 }
 ```
 
@@ -328,8 +318,8 @@ Authorization: token
 
 ```json
 {
-    "status":500,
-    "message":"서버 내부 에러",
+    "status": 500,
+    "message": "서버 내부 에러",
     "data": null
 }
 ```
