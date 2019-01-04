@@ -9,7 +9,6 @@
 ### 요청헤더
 
 ```http
-Content-Type :application/json
 Authorization: token
 ```
 
@@ -21,28 +20,33 @@ Authorization: token
 
 ```json
 {
-    "status":200,
-    "message":"사진첩 조회성공",
-    "data":{[
+    "status": 200,
+    "message": "사진 조회 성공",
+    "data": {
+        "totalPage": 1,
+        "photos": [
             {
-                "photoIdx":"1",
-                "photoName":"URL",
-                "contentIdx":"1",
-                "userIdx":"1"
+                "photoIdx": 3,
+                "photoName": "https://s3.ap-northeast-2.amazonaws.com/testfamfam-resized/origin/8964521dcfb94e1caa6b5b8c85a455d7.png",
+                "createdDate": "2019-01-04T21:53:30",
+                "contentIdx": 2,
+                "userIdx": 1
             },
             {
-                "photoIdx":"2",
-                "photoName":"URL",
-                "contentIdx":"2",
-                "userIdx":"1"
+                "photoIdx": 2,
+                "photoName": "https://s3.ap-northeast-2.amazonaws.com/testfamfam-resized/origin/5974051899414560b85638dc6c0abb7c.png",
+                "createdDate": "2019-01-04T21:53:29",
+                "contentIdx": 2,
+                "userIdx": 1
             },
             {
-                "photoIdx":"3",
-                "photoName":"URL",
-                "contentIdx":"3",
-                "userIdx":"1"
+                "photoIdx": 1,
+                "photoName": "https://s3.ap-northeast-2.amazonaws.com/testfamfam-resized/origin/5b97761273b043d8a26027c59d64fe59.png",
+                "createdDate": "2019-01-04T17:48:45",
+                "contentIdx": 1,
+                "userIdx": 1
             }
-            ]
+        ]
     }
 }
 ```
@@ -51,9 +55,9 @@ Authorization: token
 
 ```json
 {
-  "status":404,
-  "message": "사진첩 조회 실패",
-  "data": null
+  	"status": 400,
+  	"message": "사진 조회 실패",
+  	"data": null
 }
 ```
 
@@ -61,9 +65,9 @@ Authorization: token
 
 ```json
 {
-  "status":600,
-  "message": "데이터베이스 에러",
-  "data": null
+  	"status": 600,
+  	"message": "데이터베이스 에러",
+  	"data": null
 }
 ```
 
@@ -71,8 +75,8 @@ Authorization: token
 
 ```json
 {
-    "status":500,
-    "message":"서버 내부 에러",
+    "status": 500,
+    "message": "서버 내부 에러",
     "data": null
 }
 ```
