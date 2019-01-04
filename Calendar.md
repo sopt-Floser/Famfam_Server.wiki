@@ -8,7 +8,7 @@
 
 | 필드    | 타입   | 필수여부 | 설명                            |
 | ------- | ------ | -------- | ------------------------------- |
-| dateStr | String | Required | 일정 날짜<br />YYYY-MM-DDT00:00 |
+| dateStr | String | Required | 일정 날짜<br />YYYY-MM-01T00:00 |
 
 ### 요청헤더
 
