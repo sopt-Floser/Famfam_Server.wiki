@@ -92,7 +92,7 @@ Authorization: token
 ```json
 {
     "content": "댕댕이 생일",
-    "date": "2015-09-01T00:00:00"
+    "dateStr": "2015-09-01T00:00:00"
 }
 ```
 
@@ -169,7 +169,7 @@ Authorization: token
 
 ```json
 {
-    "date": "2017-09-01T00:00:00"
+    "dateStr": "2017-09-01T00:00:00"
 }
 ```
 
