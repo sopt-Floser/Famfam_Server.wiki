@@ -237,8 +237,7 @@ Authorization: token
         "sexType": 0,
         "statusMessage": null,
         "profilePhoto": null,
-        "backPhoto": null,
-        "groupIdx": 0
+        "backPhoto": null
 
     }
 }
@@ -334,12 +333,12 @@ Authorization: token
 
 ```
 
-#### 그룹 회원 조회 실패
+#### 그룹 조회 실패
 
 ```json
 {
  	"status": 404,
-    "message": "그룹 회원을 찾을 수 없습니다.",
+    "message": "그룹이 존재하지 않습니다.",
     "data": null
 }
 ```
@@ -418,7 +417,7 @@ Authorization: token
 
 ```json
 {
-  	"status":204,
+  	"status":200,
     "message": "회원 정보 수정 성공",
     "data": null
 }
@@ -462,7 +461,6 @@ Authorization: token
     "message":"서버 내부 에러",
     "data": null
 }
-
 ```
 
 
@@ -513,16 +511,6 @@ Authorization: token
 }
 ```
 
-#### 인증 실패
-
-```json
-{
-  "status":404,
-  "message": "회원을 찾을 수 없습니다.",
-  "data": null
-}
-```
-
 #### DB에러
 
 ```json
@@ -541,7 +529,6 @@ Authorization: token
     "message":"서버 내부 에러",
     "data": null
 }
-
 ```
 
 
@@ -576,7 +563,7 @@ Authorization: token
 
 ```json
 {
-  	"status":204,
+  	"status":200,
     "message": "비밀번호 수정 성공",
     "data": null
 }
@@ -610,7 +597,6 @@ Authorization: token
     "message":"서버 내부 에러",
     "data": null
 }
-
 ```
 
 
@@ -636,7 +622,7 @@ Authorization: token
 
 ```json
 {
-    "status": 204,
+    "status": 200,
     "message": "회원 탈퇴 성공",
     "data": null
 }
@@ -680,7 +666,6 @@ Authorization: token
     "message":"서버 내부 에러",
     "data": null
 }
-
 ```
 
 
