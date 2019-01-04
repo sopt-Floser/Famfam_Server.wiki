@@ -273,7 +273,7 @@ Authorization: token
 
 ```json
 {
-	"anniversaryIdx": [8, 12, 15]
+    "anniversaryIdx": [8, 12, 15]
 }
 ```
 
