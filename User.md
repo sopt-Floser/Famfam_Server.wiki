@@ -459,7 +459,7 @@ Authorization: token
 ```json
 {
     "userName":"Kangsujung",
-    "birthday":1995-05-31T00:00,
+    "birthday":"1995-05-31T00:00",
     "sextype":0,
     "statusMessage":"Hi",
     "profilePhoto":file,
