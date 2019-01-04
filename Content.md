@@ -2,14 +2,13 @@
 
 ## 모든 컨텐츠 조회
 
-| 메소드 | 경로                                         | 설명             |
-| ------ | -------------------------------------------- | ---------------- |
-| GET    | /contents?offset={page_no}&limit={page_size} | 모든 컨텐츠 조회 |
+| 메소드 | 경로                                                        | 설명             |
+| ------ | ----------------------------------------------------------- | ---------------- |
+| GET    | /contents?userIdx={userIdx}&page={page_no}&size={page_size} | 모든 컨텐츠 조회 |
 
 ### 요청헤더
 
 ```http
-Content-Type : application/json
 Authorization: token
 ```
 
@@ -19,37 +18,57 @@ Authorization: token
 
 ```json
 {
-    "status":200,
-    "message": "모든 컨텐츠 조회 성공 ",
-    "data":{[
+    "status": 200,
+    "message": "게시글 조회 성공",
+    "data": {
+        "contents": [
             {
-        "contentIdx":1,
-        "content":"hello",
-        "createdDate":"2018-12-31T00:00",
-        "commentCount":3,
-        "feelCount":3,
-        "userIdx":1,
-        "groupIdx":1
-    },
+                "photos": [
+                    {
+                        "photoIdx": 2,
+                        "photoName": "https://s3.ap-northeast-2.amazonaws.com/testfamfam/origin/5974051899414560b85638dc6c0abb7c.png",
+                        "createdDate": "2019-01-04T21:53:29",
+                        "contentIdx": 2,
+                        "userIdx": 1
+                    },
+                    {
+                        "photoIdx": 3,
+                        "photoName": "https://s3.ap-northeast-2.amazonaws.com/testfamfam/origin/8964521dcfb94e1caa6b5b8c85a455d7.png",
+                        "createdDate": "2019-01-04T21:53:30",
+                        "contentIdx": 2,
+                        "userIdx": 1
+                    }
+                ],
+                "content": {
+                    "contentIdx": 2,
+                    "content": "내용2",
+                    "createdDate": "2019-01-04T21:53:29",
+                    "commentCount": 0,
+                    "userIdx": 1,
+                    "groupIdx": 2
+                }
+            },
             {
-        "contentIdx":2,
-        "content":"hello1",
-        "createdDate":"2018-12-31T00:00",
-        "commentCount":3,
-        "feelCount":3,
-        "userIdx":1,
-        "groupIdx":1
-    },
-            {
-        "contentIdx":3,
-        "content":"hello2",
-        "createdDate":"2018-12-31T00:00",
-        "commentCount":3,
-        "feelCount":3,
-        "userIdx":1,
-        "groupIdx":1
-    }
-            ]
+                "photos": [
+                    {
+                        "photoIdx": 1,
+                        "photoName": "https://s3.ap-northeast-2.amazonaws.com/testfamfam/origin/5b97761273b043d8a26027c59d64fe59.png",
+                        "createdDate": "2019-01-04T17:48:45",
+                        "contentIdx": 1,
+                        "userIdx": 1
+                    }
+                ],
+                "content": {
+                    "contentIdx": 1,
+                    "content": "내용1",
+                    "createdDate": "2019-01-04T17:48:45",
+                    "commentCount": 0,
+                    "userIdx": 1,
+                    "groupIdx": 2
+                }
+            }
+        ],
+        "totalPage": 1
     }
 }
 ```
@@ -58,9 +77,9 @@ Authorization: token
 
 ```json
 {
-  "status":400,
-  "message": "모든 컨텐츠 조회 실패",
-  "data": null
+  	"status": 400,
+  	"message": "모든 컨텐츠 조회 실패",
+  	"data": null
 }
 ```
 
@@ -68,9 +87,9 @@ Authorization: token
 
 ```json
 {
-  "status":600,
-  "message": "데이터베이스 에러",
-  "data": null
+  	"status": 600,
+  	"message": "데이터베이스 에러",
+  	"data": null
 }
 ```
 
@@ -78,8 +97,8 @@ Authorization: token
 
 ```json
 {
-    "status":500,
-    "message":"서버 내부 에러",
+    "status": 500,
+    "message": "서버 내부 에러",
     "data": null
 }
 ```
@@ -95,7 +114,6 @@ Authorization: token
 ### 요청헤더
 
 ```http
-Content-Type : application/json
 Authorization: token
 ```
 
@@ -105,16 +123,33 @@ Authorization: token
 
 ```json
 {
-    "status":200,
-    "message": "해당 컨텐츠 조회 성공 성공 ",
-    "data":{
-        "contentIdx":1,
-        "content":"hello",
-        "createdDate":"2018-12-31T00:00",
-        "commentCount":3,
-        "feelCount":3,
-        "userIdx":1,
-        "groupIdx":1
+    "status": 200,
+    "message": "게시글 조회 성공",
+    "data": {
+        "photos": [
+            {
+                "photoIdx": 2,
+                "photoName": "https://s3.ap-northeast-2.amazonaws.com/testfamfam/origin/5974051899414560b85638dc6c0abb7c.png",
+                "createdDate": "2019-01-04T21:53:29",
+                "contentIdx": 2,
+                "userIdx": 1
+            },
+            {
+                "photoIdx": 3,
+                "photoName": "https://s3.ap-northeast-2.amazonaws.com/testfamfam/origin/8964521dcfb94e1caa6b5b8c85a455d7.png",
+                "createdDate": "2019-01-04T21:53:30",
+                "contentIdx": 2,
+                "userIdx": 1
+            }
+        ],
+        "content": {
+            "contentIdx": 2,
+            "content": "내용2",
+            "createdDate": "2019-01-04T21:53:29",
+            "commentCount": 0,
+            "userIdx": 1,
+            "groupIdx": 2
+        }
     }
 }
 ```
@@ -123,9 +158,9 @@ Authorization: token
 
 ```json
 {
-  "status":400,
-  "message": "해당 컨텐츠 조회 성공 실패",
-  "data": null
+  	"status": 400,
+  	"message": "게시글 조회 실패",
+  	"data": null
 }
 ```
 
@@ -133,9 +168,9 @@ Authorization: token
 
 ```json
 {
-  "status":600,
-  "message": "데이터베이스 에러",
-  "data": null
+  	"status": 600,
+  	"message": "데이터베이스 에러",
+  	"data": null
 }
 ```
 
@@ -143,8 +178,8 @@ Authorization: token
 
 ```json
 {
-    "status":500,
-    "message":"서버 내부 에러",
+    "status": 500,
+    "message": "서버 내부 에러",
     "data": null
 }
 ```
@@ -159,7 +194,6 @@ Authorization: token
 ### 요청헤더
 
 ```http
-Content-Type : application/json
 Authorization: token
 ```
 
@@ -169,10 +203,10 @@ Authorization: token
 
 ```json
 {
-    "status":200,
-    "message": "컨텐츠 조회 성공 ",
-    "data":{
-        "count":1
+    "status": 200,
+    "message": "게시글 조회 성공",
+    "data": {
+        "count": 2
     }
 }
 ```
@@ -181,9 +215,9 @@ Authorization: token
 
 ```json
 {
-  "status":400,
-  "message": "컨텐츠 조회 실패",
-  "data": null
+  	"status": 400,
+  	"message": "게시글 조회 실패",
+  	"data": null
 }
 ```
 
@@ -191,9 +225,9 @@ Authorization: token
 
 ```json
 {
-  "status":600,
-  "message": "데이터베이스 에러",
-  "data": null
+  	"status": 600,
+  	"message": "데이터베이스 에러",
+  	"data": null
 }
 ```
 
@@ -201,18 +235,19 @@ Authorization: token
 
 ```json
 {
-    "status":500,
-    "message":"서버 내부 에러",
+    "status": 500,
+    "message": "서버 내부 에러",
     "data": null
 }
 ```
 
 
-## 해당 컨텐츠 작성
 
-| 메소드 | 경로      | 설명             |
-| ------ | --------- | ---------------- |
-| POST   | /contents | 해당 컨텐츠 작성 |
+## 컨텐츠 작성
+
+| 메소드 | 경로      | 설명        |
+| ------ | --------- | ----------- |
+| POST   | /contents | 컨텐츠 작성 |
 
 ### 요청헤더
 
@@ -225,9 +260,8 @@ Authorization: token
 
 ```json
 {
-    "groupIdx":1,
-    "content":"내용",
-    "photos":file
+    "content": "내용",
+    "photos": files
 }
 ```
 
@@ -239,9 +273,9 @@ Authorization: token
 
 ```json
 {
-    "status":201,
-    "message": "해당 컨텐츠 작성 성공 ",
-    "data":null
+    "status": 201,
+    "message": "게시글 업로드 성공",
+    "data": null
 }
 ```
 
@@ -249,9 +283,9 @@ Authorization: token
 
 ```json
 {
-  "status":400,
-  "message": "해당 컨텐츠 작성 실패",
-  "data": null
+  	"status": 400,
+  	"message": "게시글 업로드 실패",
+  	"data": null
 }
 ```
 
@@ -259,9 +293,9 @@ Authorization: token
 
 ```json
 {
-  "status":600,
-  "message": "데이터베이스 에러",
-  "data": null
+  	"status": 600,
+  	"message": "데이터베이스 에러",
+  	"data": null
 }
 ```
 
@@ -269,8 +303,8 @@ Authorization: token
 
 ```json
 {
-    "status":500,
-    "message":"서버 내부 에러",
+    "status": 500,
+    "message": "서버 내부 에러",
     "data": null
 }
 ```
@@ -286,7 +320,7 @@ Authorization: token
 ### 요청헤더
 
 ```http
-Content-Type : multipart/form
+Content-Type : application/json
 Authorization: token
 ```
 
@@ -294,7 +328,7 @@ Authorization: token
 
 ```json
 {
-    "content":"내용"
+    "content": "내용"
 }
 ```
 
@@ -306,9 +340,9 @@ Authorization: token
 
 ```json
 {
-    "status":201,
-    "message": "해당 컨텐츠 수정 성공 ",
-    "data":null
+    "status": 200,
+    "message": "게시글 수정 성공",
+    "data": null
 }
 ```
 
@@ -316,9 +350,9 @@ Authorization: token
 
 ```json
 {
-  "status":400,
-  "message": "해당 컨텐츠 수정 실패",
-  "data": null
+  	"status": 400,
+  	"message": "게시글 수정 실패",
+  	"data": null
 }
 ```
 
@@ -326,9 +360,9 @@ Authorization: token
 
 ```json
 {
-  "status":600,
-  "message": "데이터베이스 에러",
-  "data": null
+  	"status": 600,
+  	"message": "데이터베이스 에러",
+  	"data": null
 }
 ```
 
@@ -336,8 +370,8 @@ Authorization: token
 
 ```json
 {
-    "status":500,
-    "message":"서버 내부 에러",
+    "status": 500,
+    "message": "서버 내부 에러",
     "data": null
 }
 ```
@@ -353,7 +387,6 @@ Authorization: token
 ### 요청헤더
 
 ```http
-Content-Type : application/json
 Authorization: token
 ```
 
@@ -365,9 +398,9 @@ Authorization: token
 
 ```json
 {
-    "status":200,
-    "message": "해당 컨텐츠 삭제 성공 ",
-    "data":null
+    "status": 200,
+    "message": "게시글 삭제 성공",
+    "data": null
 }
 ```
 
@@ -375,9 +408,9 @@ Authorization: token
 
 ```json
 {
-  "status":400,
-  "message": "해당 컨텐츠 삭제 실패",
-  "data": null
+  	"status": 400,
+  	"message": "게시글 삭제 실패",
+  	"data": null
 }
 ```
 
@@ -385,9 +418,9 @@ Authorization: token
 
 ```json
 {
-  "status":600,
-  "message": "데이터베이스 에러",
-  "data": null
+  	"status": 600,
+  	"message": "데이터베이스 에러",
+  	"data": null
 }
 ```
 
@@ -395,75 +428,8 @@ Authorization: token
 
 ```json
 {
-    "status":500,
-    "message":"서버 내부 에러",
-    "data": null
-}
-```
-
-
-
-## 사진첩에서 게시글 조회
-
-| 메소드 | 경로                        | 설명                   |
-| ------ | --------------------------- | ---------------------- |
-| GET    | /contents/photos/{photoIdx} | 사진첩에서 게시글 조회 |
-
-### 요청헤더
-
-```http
-Content-Type :application/json
-Authorization: token
-```
-
-
-
-### 응답 바디 
-
-#### 사진첩에서 게시글 조회 성공
-
-```json
-{
-    "status":200,
-    "message": "사진첩에서 게시글 조회 성공 ",
-    "data":{
-        "contentIdx":1,
-        "content":"hello",
-        "createdDate":"2018-12-31T00:00",
-        "commentCount":3,
-        "feelCount":3,
-        "userIdx":1,
-        "groupIdx":1
-    }
-}
-```
-
-#### 사진첩에서 게시글 조회 실패
-
-```json
-{
-  "status":400,
-  "message": "사진첩에서 게시글 조회 실패",
-  "data": null
-}
-```
-
-#### DB 에러
-
-```json
-{
-  "status":600,
-  "message": "데이터베이스 에러",
-  "data": null
-}
-```
-
-#### INTERNAL SERVER ERROR
-
-```json
-{
-    "status":500,
-    "message":"서버 내부 에러",
+    "status": 500,
+    "message": "서버 내부 에러",
     "data": null
 }
 ```
