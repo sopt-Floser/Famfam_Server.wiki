@@ -262,6 +262,106 @@ Authorization: token
 
 
 
+## 그룹 회원 조회 
+
+| 메소드 | 경로                   | 설명                |
+| ------ | ---------------------- | ------------------- |
+| GET    | /users/groups/groupIdx | 그룹 회원 정보 조회 |
+
+### 요청헤더
+
+```http
+Content-Type : application/json
+Authorization: token
+```
+
+
+
+### 응답 바디 
+
+#### 그룹 회원 조회 성공
+
+```json
+{
+    "status": 200,
+    "message": "그룹 회원 조회 성공",
+    "data": [
+        {
+            "userIdx": 3,
+            "userId": "jby",
+            "userPw": "e3e36f9a00dd9a42a7f18a2824f395786398553d01378e05f4321110cb14357b",
+            "userName": "jack",
+            "userPhone": "01038903616",
+            "birthday": "1993-11-07T00:00:00",
+            "sexType": 1,
+            "statusMessage": null,
+            "profilePhoto": null,
+            "backPhoto": null,
+            "groupIdx": -1
+        },
+        {
+            "userIdx": 4,
+            "userId": "bnnbgt",
+            "userPw": "246954e31bac5dea1aa9712058e77bbb26486ae3e3769b153b4752300733c672",
+            "userName": "yeeun",
+            "userPhone": "01095212318",
+            "birthday": "1995-02-02T00:00:00",
+            "sexType": 0,
+            "statusMessage": null,
+            "profilePhoto": null,
+            "backPhoto": null,
+            "groupIdx": -1
+        },
+        {
+            "userIdx": 5,
+            "userId": "hater",
+            "userPw": "c13b0c8d56c24816cfd20d94a37c9dd2ec28b80fd0f4921c226bbc86bdf00315",
+            "userName": "yoori",
+            "userPhone": "01027835088",
+            "birthday": "1991-08-19T00:00:00",
+            "sexType": 0,
+            "statusMessage": null,
+            "profilePhoto": null,
+            "backPhoto": null,
+            "groupIdx": -1
+        }
+    ]
+}
+
+```
+
+#### 그룹 회원 조회 실패
+
+```json
+{
+ 	"status": 404,
+    "message": "그룹 회원을 찾을 수 없습니다.",
+    "data": null
+}
+```
+
+#### 인증 실패
+
+```
+{
+    "status": 401,
+    "message": "인증 실패",
+    "data": null
+}
+```
+
+#### DB 에러
+
+```json
+{
+  "status":600,
+  "message": "데이터베이스 에러",
+  "data": null
+}
+```
+
+
+
 #### INTERNAL SERVER ERROR
 
 ```
