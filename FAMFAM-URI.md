@@ -22,19 +22,19 @@ Content-Type : application/json
     "userPhone":"01062975008",
     "birthday":1995-05-31T00:00,
     "sexType":0
-}
-필드          타입           필수여부           설명
-userName    String         Required        유저 이름
-userId      String         Required        유저 아이디
-userPw      Stirng         Required        유저 비밀번호
-userPhone   String         Required        유저 연락처
-birthday    LocalDatetime  Required		   유저 생일
-sexType     Int            Required        유저 성별
+}       
 ```
 
-| 성별    | 여자 | 남자 |
-| ------- | ---- | ---- |
-| sexType | 0    | 1    |
+| 필드      | 타입          | 필수여부 | 설명            |
+| :-------- | ------------- | -------- | --------------- |
+| userName  | String        | Required | 이름            |
+| userId    | String        | Required | 아이디          |
+| userPw    | Stirng        | Required | 비밀번호        |
+| userPhone | String        | Required | 연락처          |
+| birthday  | LocalDatetime | Required | 생일            |
+| sexType   | Int           | Required | 여자 0 / 남자 1 |
+
+
 
 ### 응답 바디
 
@@ -101,11 +101,13 @@ Content-Type : application/json
     "userId": "tnwjddl",
     "userPw":""rnrn45
 }
-Parameters
-    필드          타입      필수여부           설명
-    userId       String    Required        유저 아이디
-    userPw       Stirng    Required        유저 비밀번호
+
 ```
+
+| 필드   | 타입   | 필수여부 | 설명     |
+| ------ | ------ | -------- | -------- |
+| userId | String | Required | 아이디   |
+| userPw | String | Required | 비밀번호 |
 
 
 
@@ -121,9 +123,16 @@ Parameters
         "token": 			"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJGQU1GQU0iLCJ1c2VyX2lkeCI6Mn0.QkVY44N7FqZPWFZ5Ovoj3Qc3c8bmPB8HFJfCTlM1-SA"
     }
 }
-필드          타입      필수여부           설명
-token       String    Required        Authentication JSON WEB TOKEN
+
 ```
+
+| 필드  | 타입   | 필수여부 | 설명                          |
+| ----- | ------ | -------- | ----------------------------- |
+| token | String | Required | Authentication JSON WEB TOKEN |
+
+
+
+### 응답 바디 
 
 #### 로그인 실패
 
@@ -254,17 +263,19 @@ Authorization: token
 
     }
 }
-필드             타입           필수여부           설명
-userName       String         Required        유저 이름
-userId         String         Required        유저 아이디
-userPw         Stirng         Required        유저 비밀번호
-userPhone      String         Required        유저 연락처
-birthday       LocalDatetime  Required		  유저 생일
-sexType        Int            Required        유저 성별
-statusMessage  String         Optional        유저 상태메세지
-pfofilePhoto   String         Optional        유저 프로필 사진(주소)
-backPhoto	   String         Optional        유저 배경 사진(주소)
+
 ```
+
+| 필드          | 타입          | 필수여부 | 설명            |
+| :------------ | ------------- | -------- | --------------- |
+| userName      | String        | Required | 이름            |
+| userId        | String        | Required | 아이디          |
+| userPhone     | String        | Required | 연락처          |
+| birthday      | LocalDatetime | Required | 생일            |
+| sexType       | Int           | Required | 여자 0 / 남자 1 |
+| statusMessage | String        | Optional | 상태메세지      |
+| profilePhoto  | String        | Optional | 프로필 사진 url |
+| backPhoto     | String        | Optional | 배경 사진  url  |
 
 #### 회원 조회 실패
 
@@ -425,25 +436,25 @@ Authorization: token
 {
     "userName":"Kangsujung",
     "birthday":1995-05-31T00:00,
-    "userPhone":"01062975008",
     "sextype":0,
     "statusMessage":"Hi",
     "profilePhoto":file,
     "backPhoto":file  
     
 }
-필드             타입           필수여부           설명
-userName       String         Optional       새로운 유저 이름
-userPhone      String         Optional       새로운 유저 연락처
-birthday       LocalDatetime  Optional		 새로운 유저 생일
-sexType        Int            Optional       새로운 유저 성별
-statusMessage  String         Optional       새로운 유저 상태메세지
-pfofilePhoto   String         Optional       새로운 유저 프로필 사진(주소)
-backPhoto	   String         Optional       새로운 유저 배경 사진(주소)
-
-userPw는 여기서 수정 불가 
 
 ```
+
+| 필드          | 타입          | 필수여부 | 설명                   |
+| :------------ | ------------- | -------- | ---------------------- |
+| userName      | String        | Optional | 새로운 이름            |
+| birthday      | LocalDatetime | Optional | 새로운 생일            |
+| sexType       | Int           | Optional | 여자 0 / 남자 1        |
+| statusMessage | String        | Optional | 새로운 상태메세지      |
+| profilePhoto  | String        | Optional | 새로운 프로필 사진 url |
+| backPhoto     | String        | Optional | 새로운 배경 사진  url  |
+
+
 
 ### 응답 바디
 
@@ -521,9 +532,13 @@ Authorization: token
     "userPw":"rnrn45"
     
 }
-필드             타입           필수여부           설명
-userPw         Stirng         Required       기존 유저 비밀번호
 ```
+
+| 필드   | 타입   | 필수여부 | 설명           |
+| ------ | ------ | -------- | -------------- |
+| userPw | String | Required | 기존  비밀번호 |
+
+
 
 ### 응답 바디
 
@@ -591,9 +606,13 @@ Authorization: token
     "userPw":"rkdrkd12"
     
 }
-필드             타입           필수여부           설명
-userPw         Stirng         Required       새로운 유저 비밀번호
 ```
+
+| 필드   | 타입   | 필수여부 | 설명            |
+| ------ | ------ | -------- | --------------- |
+| userPw | String | Required | 새로운 비밀번호 |
+
+
 
 ### 응답 바디
 
