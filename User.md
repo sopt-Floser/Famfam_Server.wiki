@@ -20,10 +20,19 @@ Content-Type : application/json
     "userId":"tnwjddl",
     "userPw":"rnrn45",
     "userPhone":"01062975008",
-    "birthday": "1995-05-31T00:00",
+    "birthday":1995-05-31T00:00,
     "sexType":0
-}
+}       
 ```
+
+| 필드      | 타입          | 필수여부 | 설명            |
+| :-------- | ------------- | -------- | --------------- |
+| userName  | String        | Required | 이름            |
+| userId    | String        | Required | 아이디          |
+| userPw    | Stirng        | Required | 비밀번호        |
+| userPhone | String        | Required | 연락처          |
+| birthday  | LocalDatetime | Required | 생일            |
+| sexType   | Int           | Required | 여자 0 / 남자 1 |
 
 
 
@@ -92,7 +101,13 @@ Content-Type : application/json
     "userId": "tnwjddl",
     "userPw":""rnrn45
 }
+
 ```
+
+| 필드   | 타입   | 필수여부 | 설명     |
+| ------ | ------ | -------- | -------- |
+| userId | String | Required | 아이디   |
+| userPw | String | Required | 비밀번호 |
 
 
 
@@ -105,10 +120,19 @@ Content-Type : application/json
      "status": 200,
     "message": "로그인 성공",
     "data": {
-        "token": 			"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJGQU1GQU0iLCJ1c2VyX2lkeCI6Mn0.QkVY44N7FqZPWFZ5Ovoj3Qc3c8bmPB8HFJfCTlM1-SA"
+        "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJGQU1GQU0iLCJ1c2VyX2lkeCI6Mn0.QkVY44N7FqZPWFZ5Ovoj3Qc3c8bmPB8HFJfCTlM1-SA"
     }
 }
+
 ```
+
+| 필드  | 타입   | 필수여부 | 설명                          |
+| ----- | ------ | -------- | ----------------------------- |
+| token | String | Required | Authentication JSON WEB TOKEN |
+
+
+
+### 응답 바디 
 
 #### 로그인 실패
 
@@ -170,6 +194,8 @@ Authorization: token
         
     }
 }
+필드          타입      필수여부           설명
+token       String    Required        Authentication JSON WEB TOKEN
 ```
 
 #### 로그인 실패
@@ -233,12 +259,23 @@ Authorization: token
         "sexType": 0,
         "statusMessage": null,
         "profilePhoto": null,
-        "backPhoto": null,
-        "groupIdx": 0
+        "backPhoto": null
 
     }
 }
+
 ```
+
+| 필드          | 타입          | 필수여부 | 설명            |
+| :------------ | ------------- | -------- | --------------- |
+| userName      | String        | Required | 이름            |
+| userId        | String        | Required | 아이디          |
+| userPhone     | String        | Required | 연락처          |
+| birthday      | LocalDatetime | Required | 생일            |
+| sexType       | Int           | Required | 여자 0 / 남자 1 |
+| statusMessage | String        | Optional | 상태메세지      |
+| profilePhoto  | String        | Optional | 프로필 사진 url |
+| backPhoto     | String        | Optional | 배경 사진  url  |
 
 #### 회원 조회 실패
 
@@ -330,12 +367,12 @@ Authorization: token
 
 ```
 
-#### 그룹 회원 조회 실패
+#### 그룹 조회 실패
 
 ```json
 {
  	"status": 404,
-    "message": "그룹 회원을 찾을 수 없습니다.",
+    "message": "그룹이 존재하지 않습니다.",
     "data": null
 }
 ```
@@ -399,14 +436,25 @@ Authorization: token
 {
     "userName":"Kangsujung",
     "birthday":1995-05-31T00:00,
-    "userPhone":"01062975008",
     "sextype":0,
     "statusMessage":"Hi",
     "profilePhoto":file,
     "backPhoto":file  
     
 }
+
 ```
+
+| 필드          | 타입          | 필수여부 | 설명                   |
+| :------------ | ------------- | -------- | ---------------------- |
+| userName      | String        | Optional | 새로운 이름            |
+| birthday      | LocalDatetime | Optional | 새로운 생일            |
+| sexType       | Int           | Optional | 여자 0 / 남자 1        |
+| statusMessage | String        | Optional | 새로운 상태메세지      |
+| profilePhoto  | String        | Optional | 새로운 프로필 사진 url |
+| backPhoto     | String        | Optional | 새로운 배경 사진  url  |
+
+
 
 ### 응답 바디
 
@@ -414,7 +462,7 @@ Authorization: token
 
 ```json
 {
-  	"status":204,
+  	"status":200,
     "message": "회원 정보 수정 성공",
     "data": null
 }
@@ -486,6 +534,12 @@ Authorization: token
 }
 ```
 
+| 필드   | 타입   | 필수여부 | 설명           |
+| ------ | ------ | -------- | -------------- |
+| userPw | String | Required | 기존  비밀번호 |
+
+
+
 ### 응답 바디
 
 #### 비밀번호 일치
@@ -508,16 +562,6 @@ Authorization: token
 }
 ```
 
-#### 인증 실패
-
-```json
-{
-  "status":404,
-  "message": "회원을 찾을 수 없습니다.",
-  "data": null
-}
-```
-
 #### DB에러
 
 ```json
@@ -536,7 +580,6 @@ Authorization: token
     "message":"서버 내부 에러",
     "data": null
 }
-
 ```
 
 
@@ -565,13 +608,19 @@ Authorization: token
 }
 ```
 
+| 필드   | 타입   | 필수여부 | 설명            |
+| ------ | ------ | -------- | --------------- |
+| userPw | String | Required | 새로운 비밀번호 |
+
+
+
 ### 응답 바디
 
 #### 비밀번호 수정 성공
 
 ```json
 {
-  	"status":204,
+  	"status":200,
     "message": "비밀번호 수정 성공",
     "data": null
 }
@@ -605,7 +654,6 @@ Authorization: token
     "message":"서버 내부 에러",
     "data": null
 }
-
 ```
 
 
@@ -631,7 +679,7 @@ Authorization: token
 
 ```json
 {
-    "status": 204,
+    "status": 200,
     "message": "회원 탈퇴 성공",
     "data": null
 }
@@ -675,7 +723,6 @@ Authorization: token
     "message":"서버 내부 에러",
     "data": null
 }
-
 ```
 
 
