@@ -79,8 +79,9 @@
 
 | 메소드 | 경로                                   | 설명                                  |
 | ------ | -------------------------------------- | ------------------------------------- |
-| GET    | /calendar/month/{dateStr}                 | 월별 일정 조회                        |
-| GET    | /calendar/oneday/{dateStr}                | 일별 일정 조회                 |
+| GET    | /calendar/month/{dateStr}              | 월별 일정 조회                        |
+| GET    | /calendar/oneday/{dateStr}             | 일별 일정 조회                        |
+| GET    | /calendar/search                       | 일정 검색                             |
 | POST   | /calendar/{calendarType}               | 개인/가족 일정 추가 (type값으로 구분) |
 | PUT    | /calendar/{calendarType}/{calendarIdx} | 개인/가족 일정 수정                   |
 | DELETE | /calendar/{calendarType}/{calendarIdx} | 개인/가족 일정 삭제                   |
@@ -93,4 +94,5 @@
 | ------ | ------------------------------ | --------------------- |
 | GET    | /anniversary                   | 기념일 전체 목록 조회 |
 | POST   | /anniversary/{anniversaryType} | 기념일 추가           |
-| DELETE | /anniversary/{anniversaryIdx}  | 기념일 삭제           |
+| PUT    | /anniversary/{anniversaryIdx}  | 기념일 수정           |
+| DELETE | /anniversary                   | 기념일 삭제           |
