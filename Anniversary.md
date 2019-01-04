@@ -47,7 +47,7 @@ Authorization: token
 | anniversaryIdx  | Int           | Required | 기념일 index                                                 |
 | content         | String        | Required | 기념일 내용                                                  |
 | date            | LocalDateTime | Required | 기념일 날짜                                                  |
-| anniversaryType | Int           | Required | 기념일 타입<br />기본정보 생일 0 / 추가 생일 1 / 결혼기념일 2 / 기타  3 |
+| anniversaryType | Int           | Required | 기념일 타입<br />기본정보 생일 0 / 추가 생일 1 / <br />결혼기념일 2 / 기타  3 |
 | groupIdx        | Int           | Required | 그룹 index                                                   |
 
 #### 유효하지 않은 회원
@@ -277,9 +277,9 @@ Authorization: token
 }
 ```
 
-| 필드           | 타입  | 필수여부 | 설명         |
-| -------------- | ----- | -------- | ------------ |
-| anniversaryIdx | Int[] | Required | 기념일 index |
+| 필드           | 타입  | 필수여부 | 설명              |
+| -------------- | ----- | -------- | ----------------- |
+| anniversaryIdx | Int[] | Required | 기념일 index 배열 |
 
 ### 
 
