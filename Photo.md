@@ -1,10 +1,22 @@
 # Photo
 
+
+
 ## 사진첩 조회
 
 | 메소드 | 경로                                                     | 설명        |
 | ------ | -------------------------------------------------------- | ----------- |
 | GET    | photos?userIdx={userIdx}&page={page_no}&size={page_size} | 사진첩 조회 |
+
+##### Parameters
+
+| 필드    | 타입 | 필수여부 | 설명                                                 |
+| ------- | ---- | -------- | ---------------------------------------------------- |
+| userIdx | int  | Optional | 해당 유저 사진첩 조회, Default : 그룹 사진 전체 조회 |
+| page    | int  | Optional | 조회 페이지 번호(0 ~ Limit), Default : 0             |
+| size    | int  | Optional | 페이지당 객체 수, Default : 20                       |
+
+
 
 ### 요청헤더
 
