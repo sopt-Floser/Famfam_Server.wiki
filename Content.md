@@ -1,16 +1,29 @@
 # Content
 
+
+
 ## 모든 컨텐츠 조회
 
-| 메소드 | 경로                                                        | 설명             |
-| ------ | ----------------------------------------------------------- | ---------------- |
-| GET    | /contents?userIdx={userIdx}&page={page_no}&size={page_size} | 모든 컨텐츠 조회 |
+| 메소드 | 경로                                      | 설명             |
+| ------ | ----------------------------------------- | ---------------- |
+| GET    | /contents?page={page_no}&size={page_size} | 모든 컨텐츠 조회 |
+
+##### Parameters
+
+| 필드 | 타입 | 필수여부 | 설명                                     |
+| ---- | ---- | -------- | ---------------------------------------- |
+| page | int  | Optional | 조회 페이지 번호(0 ~ Limit), Default : 0 |
+| size | int  | Optional | 페이지당 객체 수, Default : 5            |
+
+
 
 ### 요청헤더
 
 ```http
 Authorization: token
 ```
+
+
 
 ### 응답 바디 
 
@@ -105,17 +118,29 @@ Authorization: token
 
 
 
+
+
 ## 해당 컨텐츠 조회
 
 | 메소드 | 경로                   | 설명             |
 | ------ | ---------------------- | ---------------- |
 | GET    | /contents/{contentIdx} | 해당 컨텐츠 조회 |
 
+##### Parameters
+
+| 필드       | 타입 | 필수여부 | 설명             |
+| ---------- | ---- | -------- | ---------------- |
+| contentIdx | int  | Required | 게시글 고유 번호 |
+
+
+
 ### 요청헤더
 
 ```http
 Authorization: token
 ```
+
+
 
 ### 응답 바디 
 
@@ -185,17 +210,24 @@ Authorization: token
 ```
 
 
+
+
+
 ## 이번주 컨텐츠  수 조회
 
 | 메소드 | 경로                 | 설명                  |
 | ------ | -------------------- | --------------------- |
 | GET    | /contents/count/week | 이번주 컨텐츠 수 조회 |
 
+
+
 ### 요청헤더
 
 ```http
 Authorization: token
 ```
+
+
 
 ### 응답 바디 
 
@@ -243,17 +275,21 @@ Authorization: token
 
 
 
+
+
 ## 컨텐츠 작성
 
 | 메소드 | 경로      | 설명        |
 | ------ | --------- | ----------- |
 | POST   | /contents | 컨텐츠 작성 |
 
+
+
 ### 요청헤더
 
 ```http
-Content-Type :multipart/form
 Authorization: token
+Content-Type : multipart/form-data
 ```
 
 ### 요청 바디 
@@ -264,6 +300,13 @@ Authorization: token
     "photos": files
 }
 ```
+
+##### Parameters
+
+| 필드    | 타입   | 필수여부 | 설명                |
+| ------- | ------ | -------- | ------------------- |
+| content | String | Required | 내용                |
+| photos  | File   | Optional | 사진 파일(5개 이하) |
 
 
 
@@ -311,17 +354,27 @@ Authorization: token
 
 
 
+
+
 ## 해당 컨텐츠 수정
 
 | 메소드 | 경로                   | 설명             |
 | ------ | ---------------------- | ---------------- |
 | PUT    | /contents/{contentIdx} | 해당 컨텐츠 수정 |
 
+##### Parameters
+
+| 필드       | 타입 | 필수여부 | 설명             |
+| ---------- | ---- | -------- | ---------------- |
+| contentIdx | int  | Required | 게시글 고유 번호 |
+
+
+
 ### 요청헤더
 
 ```http
-Content-Type : application/json
 Authorization: token
+Content-Type :application/json
 ```
 
 ### 요청 바디 
@@ -331,6 +384,12 @@ Authorization: token
     "content": "내용"
 }
 ```
+
+##### Parameters
+
+| 필드    | 타입   | 필수여부 | 설명            |
+| ------- | ------ | -------- | --------------- |
+| content | String | Required | 수정 내용(전문) |
 
 
 
@@ -378,11 +437,21 @@ Authorization: token
 
 
 
+
+
 ## 해당 컨텐츠 삭제
 
 | 메소드 | 경로                   | 설명             |
 | ------ | ---------------------- | ---------------- |
 | DELTE  | /contents/{contentIdx} | 해당 컨텐츠 삭제 |
+
+##### Parameters
+
+| 필드       | 타입 | 필수여부 | 설명             |
+| ---------- | ---- | -------- | ---------------- |
+| contentIdx | int  | Required | 게시글 고유 번호 |
+
+
 
 ### 요청헤더
 
