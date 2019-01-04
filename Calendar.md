@@ -6,6 +6,10 @@
 | ------ | ------------------------- | -------------- |
 | GET    | /calendar/month/{dateStr} | 월별 일정 조회 |
 
+| 필드    | 타입   | 필수여부 | 설명                            |
+| ------- | ------ | -------- | ------------------------------- |
+| dateStr | String | Required | 일정 날짜<br />YYYY-MM-DDT00:00 |
+
 ### 요청헤더
 
 ```http
@@ -49,15 +53,30 @@ Authorization: token
         "anniversary": [
             {
                 "anniversaryIdx": 1,
-                "content": "막내님의 생일",
+                "content": "막내 생일",
                 "date": "2018-12-09T00:00:00",
-                "anniversaryType": 1,
+                "anniversaryType": 0,
                 "groupIdx": 1
             }
         ]
     }
 }
 ```
+
+| 필드            | 타입          | 필수여부 | 설명                                                         |
+| --------------- | ------------- | -------- | ------------------------------------------------------------ |
+| calendarIdx     | Int           | Required | 개인/가족 캘린더 index                                       |
+| startDate       | LocalDateTime | Required | 개인/가족 일정 시작일                                        |
+| endDate         | LocalDateTime | Required | 개인/가족 일정 종료일                                        |
+| allDate         | String        | Required | 개인/가족 일정 모든 날짜                                     |
+| content         | String        | Required | 개인/가족 일정, 기념일 내용                                  |
+| returningTime   | Int           | Optional | 개인 일정 귀가 시간<br />10시 이전 1 / 10시~12시 2 / 12시 이후 3 |
+| dinner          | Int           | Optional | 개인 일정 저녁 식사 여부<br />함께 식사 1 / 따로 식사 2      |
+| userIdx         | Int           | Required | 개인/가족 일정 사용자 index                                  |
+| anniversaryIdx  | Int           | Required | 기념일 index                                                 |
+| date            | LocalDateTime | Required | 기념일 날짜                                                  |
+| anniversaryType | Int           | Required | 기념일 타입<br />기본정보 생일 0 / 추가 생일 1 / <br />결혼기념일 2 / 기타  3 |
+| groupIdx        | Int           | Required | 그룹 index                                                   |
 
 #### DB 에러
 
@@ -86,6 +105,10 @@ Authorization: token
 | 메소드 | 경로                       | 설명           |
 | ------ | -------------------------- | -------------- |
 | GET    | /calendar/oneday/{dateStr} | 일별 일정 조회 |
+
+| 필드    | 타입   | 필수여부 | 설명                            |
+| ------- | ------ | -------- | ------------------------------- |
+| dateStr | String | Required | 일정 날짜<br />YYYY-MM-DDT00:00 |
 
 ### 요청헤더
 
@@ -160,11 +183,15 @@ Authorization: token
 
 ```json
 {
-    "content": "Test"
+	"content": "Test"
 }
 ```
 
+| 필드    | 타입   | 필수여부 | 설명                        |
+| ------- | ------ | -------- | --------------------------- |
+| content | String | Required | 개인/가족 일정, 기념일 내용 |
 
+#### 
 
 ### 응답 바디 
 
@@ -226,9 +253,13 @@ Authorization: token
 
 ## 개인/ 가족 일정 추가
 
-| 메소드 | 경로                     | 설명                                          |
-| ------ | ------------------------ | --------------------------------------------- |
-| POST   | /calendar/{calendarType} | 개인/가족 일정 추가 (calendarType값으로 구분) |
+| 메소드 | 경로                     | 설명                |
+| ------ | ------------------------ | ------------------- |
+| POST   | /calendar/{calendarType} | 개인/가족 일정 추가 |
+
+| 필드         | 타입 | 필수여부 | 설명                             |
+| ------------ | ---- | -------- | -------------------------------- |
+| calendarType | Int  | Required | 캘린더 타입<br />개인 1 / 가족 2 |
 
 ### 요청헤더
 
@@ -238,6 +269,8 @@ Authorization: token
 ```
 
 ### 요청 바디
+
+- 가족 일정의 경우 returningTime, dinner 생략
 
 ```json
 {
@@ -249,7 +282,15 @@ Authorization: token
 }
 ```
 
+| 필드          | 타입   | 필수여부 | 설명                                                         |
+| ------------- | ------ | -------- | ------------------------------------------------------------ |
+| startDate     | String | Required | 개인/가족 일정 시작일                                        |
+| endDate       | String | Required | 개인/가족 일정 종료일                                        |
+| content       | String | Required | 개인/가족 일정 내용                                          |
+| returningTime | Int    | Optional | 개인 일정 귀가 시간<br />10시 이전 1 / 10시~12시 2 / 12시 이후 3 |
+| dinner        | Int    | Optional | 개인 일정 저녁 식사 여부<br />함께 식사 1 / 따로 식사 2      |
 
+#### 
 
 ### 응답 바디 
 
@@ -301,6 +342,11 @@ Authorization: token
 | ------ | -------------------------------------- | ------------------- |
 | PUT    | /calendar/{calendarType}/{calendarIdx} | 개인/가족 일정 수정 |
 
+| 필드         | 타입 | 필수여부 | 설명                             |
+| ------------ | ---- | -------- | -------------------------------- |
+| calendarType | Int  | Required | 캘린더 타입<br />개인 1 / 가족 2 |
+| calendarIdx  | Int  | Required | 개인/가족 캘린더 index           |
+
 ### 요청헤더
 
 ```http
@@ -309,6 +355,8 @@ Authorization: token
 ```
 
 ### 요청 바디
+
+- 가족 일정의 경우 returningTime, dinner 생략
 
 ```json
 {
@@ -320,7 +368,15 @@ Authorization: token
 }
 ```
 
+| 필드          | 타입   | 필수여부 | 설명                                                         |
+| ------------- | ------ | -------- | ------------------------------------------------------------ |
+| startDate     | String | Required | 개인/가족 일정 시작일                                        |
+| endDate       | String | Required | 개인/가족 일정 종료일                                        |
+| content       | String | Required | 개인/가족 일정 내용                                          |
+| returningTime | Int    | Optional | 개인 일정 귀가 시간<br />10시 이전 1 / 10시~12시 2 / 12시 이후 3 |
+| dinner        | Int    | Optional | 개인 일정 저녁 식사 여부<br />함께 식사 1 / 따로 식사 2      |
 
+#### 
 
 ### 응답 바디 
 
@@ -381,6 +437,11 @@ Authorization: token
 | 메소드 | 경로                                   | 설명                |
 | ------ | -------------------------------------- | ------------------- |
 | DELETE | /calendar/{calendarType}/{calendarIdx} | 개인/가족 일정 삭제 |
+
+| 필드         | 타입 | 필수여부 | 설명                             |
+| ------------ | ---- | -------- | -------------------------------- |
+| calendarType | Int  | Required | 캘린더 타입<br />개인 1 / 가족 2 |
+| calendarIdx  | Int  | Required | 개인/가족 캘린더 index           |
 
 ### 요청헤더
 
