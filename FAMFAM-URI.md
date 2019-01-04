@@ -11,7 +11,7 @@
 | POST   | /logout | 로그아웃 *     |
 | PUT    | /users  | 회원 정보 수정 |
 | DELETE | /users  | 회원 삭제      |
-
+|GET|/users/groups/groupIdx/|그룹 회원 조회|
 
 
 ## 로그인
