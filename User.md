@@ -20,7 +20,7 @@ Content-Type : application/json
     "userId":"tnwjddl",
     "userPw":"rnrn45",
     "userPhone":"01062975008",
-    "birthday":1995-05-31T00:00,
+    "birthday":"1995-05-31T00:00",
     "sexType":0
 }       
 ```
@@ -42,9 +42,18 @@ Content-Type : application/json
 
 ```json
 {
-  "status":201,
-  "message": "회원 가입 성공",
-  "data":null
+    "status": 201,
+    "message": "회원 가입 성공",
+    "data": {
+        "userId": "tnwjddl",
+        "userName": "sujung",
+        "userPhone": "01062975008",
+        "birthday": "1995-05-31T00:00:00",
+        "sexType": 0,
+        "statusMessage": "상태메세지를 등록하세요.",
+        "profilePhoto": null,
+        "backPhoto": null
+    }
 }
 ```
 
@@ -117,10 +126,20 @@ Content-Type : application/json
 
 ```json
 {
-     "status": 200,
+    "status": 200,
     "message": "로그인 성공",
     "data": {
-        "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJGQU1GQU0iLCJ1c2VyX2lkeCI6Mn0.QkVY44N7FqZPWFZ5Ovoj3Qc3c8bmPB8HFJfCTlM1-SA"
+        "user": {
+            "userId": "tnwjddl",
+            "userName": "sujung",
+            "userPhone": "01062975008",
+            "birthday": "1995-05-31T00:00:00",
+            "sexType": 0,
+            "statusMessage": "상태메세지를 등록하세요.",
+            "profilePhoto": null,
+            "backPhoto": null
+        },
+        "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJGQU1GQU0iLCJ1c2VyX2lkeCI6MX0.Xtx9V21WOrpU6N4uwyRxEaCXPGJYPYgDPa3Agt2250E"
     }
 }
 
@@ -131,8 +150,6 @@ Content-Type : application/json
 | token | String | Required | Authentication JSON WEB TOKEN |
 
 
-
-### 응답 바디 
 
 #### 로그인 실패
 
@@ -187,15 +204,22 @@ Authorization: token
 
 ```json
 {
-     "status": 200,
+    "status": 200,
     "message": "로그인 성공",
     "data": {
-        "token": 			"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJGQU1GQU0iLCJ1c2VyX2lkeCI6M30.EOYarH0M2a8G5YnJvN9sDrXHYDlvj9lri81lFOaQ7nY"
-        
+        "user": {
+            "userId": "tnwjddl",
+            "userName": "sujung",
+            "userPhone": "01062975008",
+            "birthday": "1995-05-31T00:00:00",
+            "sexType": 0,
+            "statusMessage": "상태메세지를 등록하세요.",
+            "profilePhoto": null,
+            "backPhoto": null
+        },
+        "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJGQU1GQU0iLCJ1c2VyX2lkeCI6MX0.Xtx9V21WOrpU6N4uwyRxEaCXPGJYPYgDPa3Agt2250E"
     }
 }
-필드          타입      필수여부           설명
-token       String    Required        Authentication JSON WEB TOKEN
 ```
 
 #### 로그인 실패
