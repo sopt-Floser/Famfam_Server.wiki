@@ -240,9 +240,9 @@ Content-Type :application/json
 
 ##### Parameters
 
-| 필드       | 타입 | 필수여부 | 설명             |
-| ---------- | ---- | -------- | ---------------- |
-| contentIdx | int  | Required | 게시글 고유 번호 |
+| 필드       | 타입 | 필수여부 | 설명           |
+| ---------- | ---- | -------- | -------------- |
+| commentIdx | int  | Required | 댓글 고유 번호 |
 
 
 
@@ -323,9 +323,9 @@ Content-Type :application/json
 
 ##### Parameters
 
-| 필드       | 타입 | 필수여부 | 설명             |
-| ---------- | ---- | -------- | ---------------- |
-| contentIdx | int  | Required | 게시글 고유 번호 |
+| 필드       | 타입 | 필수여부 | 설명           |
+| ---------- | ---- | -------- | -------------- |
+| commentIdx | int  | Required | 댓글 고유 번호 |
 
 
 
