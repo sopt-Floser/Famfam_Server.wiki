@@ -1,10 +1,18 @@
 # Comment
 
+
+
 ## 댓글 조회
 
 | 메소드 | 경로                            | 설명                       |
 | ------ | ------------------------------- | -------------------------- |
 | GET    | /comments/contents/{contentIdx} | 해당 게시글 모든 댓글 조회 |
+
+| 필드       | 타입 | 필수여부 | 설명             |
+| ---------- | ---- | -------- | ---------------- |
+| contentIdx | int  | Required | 게시글 고유 번호 |
+
+
 
 ### 요청헤더
 
@@ -73,16 +81,19 @@ Authorization: token
 
 
 
+
+
 ## 이번주 댓글 수 조회
 
-| 메소드 | 경로                 | 설명                |
-| ------ | -------------------- | ------------------- |
-| GET    | /comments/count/week | 이번주 댓글 수 조회 |
+| 메소드 | 경로                 | 설명                 |
+| ------ | -------------------- | -------------------- |
+| GET    | /comments/count/week | 이번 주 댓글 수 조회 |
+
+
 
 ### 요청헤더
 
 ```http
-Content-Type :application/json
 Authorization: token
 ```
 
@@ -134,17 +145,25 @@ Authorization: token
 
 
 
+
+
 ## 댓글 등록
 
 | 메소드 | 경로                            | 설명      |
 | ------ | ------------------------------- | --------- |
 | POST   | /comments/contents/{contentIdx} | 댓글 등록 |
 
+| 필드       | 타입 | 필수여부 | 설명             |
+| ---------- | ---- | -------- | ---------------- |
+| contentIdx | int  | Required | 게시글 고유 번호 |
+
+
+
 ### 요청헤더
 
 ```http
-Content-Type :application/json
 Authorization: token
+Content-Type :application/json
 ```
 
 ### 요청 바디 
@@ -154,6 +173,10 @@ Authorization: token
     "content": "내용"
 }
 ```
+
+| 필드    | 타입   | 필수여부 | 설명 |
+| ------- | ------ | -------- | ---- |
+| content | String | Required | 내용 |
 
 
 
@@ -201,17 +224,25 @@ Authorization: token
 
 
 
+
+
 ## 댓글 수정
 
 | 메소드 | 경로                   | 설명      |
 | ------ | ---------------------- | --------- |
 | PUT    | /comments/{commentIdx} | 댓글 수정 |
 
+| 필드       | 타입 | 필수여부 | 설명             |
+| ---------- | ---- | -------- | ---------------- |
+| contentIdx | int  | Required | 게시글 고유 번호 |
+
+
+
 ### 요청헤더
 
 ```http
-Content-Type :application/json
 Authorization: token
+Content-Type :application/json
 ```
 
 ### 요청 바디 
@@ -221,6 +252,10 @@ Authorization: token
     "content": "내용"
 }
 ```
+
+| 필드    | 타입   | 필수여부 | 설명            |
+| ------- | ------ | -------- | --------------- |
+| content | String | Required | 수정 내용(전문) |
 
 
 
@@ -268,11 +303,19 @@ Authorization: token
 
 
 
+
+
 ## 댓글 삭제 
 
 | 메소드 | 경로                   | 설명      |
 | ------ | ---------------------- | --------- |
 | DELTE  | /comments/{commentIdx} | 댓글 삭제 |
+
+| 필드       | 타입 | 필수여부 | 설명             |
+| ---------- | ---- | -------- | ---------------- |
+| contentIdx | int  | Required | 게시글 고유 번호 |
+
+
 
 ### 요청헤더
 
@@ -323,5 +366,4 @@ Authorization: token
     "data": null
 }
 ```
-
 
