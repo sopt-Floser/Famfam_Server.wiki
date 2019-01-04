@@ -1,17 +1,80 @@
-# FAMFAM URI
+# User
+
+## 회원 가입 
+
+| 메소드 | 경로   | 설명      |
+| ------ | ------ | --------- |
+| POST   | /users | 회원 가입 |
+
+### 요청헤더
+
+```http
+Content-Type : application/json
+```
+
+| 성별    | 여자 | 남자 |
+| ------- | ---- | ---- |
+| sexType | 0    | 1    |
+
+### 요청 바디 
+
+```json
+{
+    "userName":"sujung",
+    "userId":"tnwjddl",
+    "userPw":"rnrn45",
+    "userPhone":"01062975008",
+    "birthday":1995-05-31T00:00,
+    "sexType":0
+}
+```
 
 
 
-## User
+### 응답 바디
 
-| 메소드 | 경로    | 설명           |
-| ------ | ------- | -------------- |
-| GET    | /users  | 회원 정보 조회 |
-| POST   | /users  | 회원가입       |
-| POST   | /logout | 로그아웃 *     |
-| PUT    | /users  | 회원 정보 수정 |
-| DELETE | /users  | 회원 삭제      |
-|GET|/users/groups/groupIdx/|그룹 회원 조회|
+#### 회원 가입 성공
+
+```json
+{
+  "status":201,
+  "message": "회원 가입 성공",
+  "data":null
+}
+```
+
+#### 회원 가입 실패
+
+```json
+{
+  "status":400,
+  "message": "아이디 중복",
+  "data": null
+}
+```
+
+#### DB 에러
+
+```json
+{
+  "status":600,
+  "message": "데이터베이스 에러",
+  "data": null
+}
+```
+
+
+
+#### INTERNAL SERVER ERROR
+
+```
+{
+    "status":500,
+    "message":"서버 내부 에러",
+    "data": null
+}
+```
+
 
 
 ## 로그인
@@ -20,79 +83,643 @@
 | ------ | ------ | ------ |
 | POST   | /login | 로그인 |
 
+### 요청헤더
 
+```http
+Content-Type : application/json
+```
 
-## Group
+### 요청 바디 
 
-| 메소드 | 경로         | 설명      |
-| ------ | ------------ | --------- |
-| POST   | /groups      | 그룹 생성 |
-| POST   | /groups/join | 그룹 참여 |
-| PUT    | /groups      | 그룹 수정 |
-| DELTE  | /gorups      | 그룹 삭제 |
-
-
-
-## Content
-
-| 메소드 | 경로                                      | 설명                   |
-| ------ | ----------------------------------------- | ---------------------- |
-| GET    | /contents?page={page_no}&size={page_size} | 모든 컨텐츠 조회       |
-| GET    | /contents/{contentIdx}                    | 해당 컨텐츠 조회       |
-| GET    | /contents/photos/{photoIdx}               | 사진첩에서 게시글 조회 |
-| POST   | /contents                                 | 해당 컨텐츠 작성       |
-| PUT    | /contents/{contentIdx}                    | 해당 컨텐츠 수정       |
-| DELTE  | /contents/{contentIdx}                    | 해당 컨텐츠 삭제       |
+```json
+{
+    "userId": "tnwjddl",
+    "userPw":""rnrn45
+}
+```
 
 
 
-## Comment
+### 응답 바디 
 
-| 메소드 | 경로                            | 설명          |
-| ------ | ------------------------------- | ------------- |
-| GET    | /comments/contents/{contentIdx} | 모든 댓글조회 |
-| POST   | /comments/contents/{contentIdx} | 댓글 등록     |
-| PUT    | /comments/{commentIdx}          | 댓글 수정     |
-| DELTE  | /comments/{commentIdx}          | 댓글 삭제     |
+#### 로그인 성공
+
+```json
+{
+     "status": 200,
+    "message": "로그인 성공",
+    "data": {
+        "token": 			"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJGQU1GQU0iLCJ1c2VyX2lkeCI6Mn0.QkVY44N7FqZPWFZ5Ovoj3Qc3c8bmPB8HFJfCTlM1-SA"
+    }
+}
+```
+
+#### 로그인 실패
+
+```json
+{
+    "status": 400,
+    "message": "로그인 실패",
+    "data":null
+}
+```
+
+#### DB 에러
+
+```json
+{
+  "status": 600,
+  "message": "데이터베이스 에러",
+  "data": null
+}
+```
+
+#### INTERNAL SERVER ERROR
+
+```
+{
+    "status": 500,
+    "message": "서버 내부 에러",
+    "data": null
+}
+```
 
 
 
-## Photo
+## 자동 로그인
 
-| 메소드 | 경로                                                     | 설명        |
-| ------ | -------------------------------------------------------- | ----------- |
-| GET    | photos?userIdx={userIdx}&page={page_no}&size={page_size} | 사진첩 조회 |
+| 메소드 | 경로   | 설명        |
+| ------ | ------ | ----------- |
+| POST   | /login | 자동 로그인 |
 
+### 요청헤더
 
-
-## Feel
-
-| 메소드 | 경로                               | 설명          |
-| ------ | ---------------------------------- | ------------- |
-| GET    | /feel/contents/{contentIdx}        | 감정표현 조회 |
-| POST   | /feel/{type}/contents/{contentIdx} | 감정표현 추가 |
-| DELETE | /feel/{feelIdx}                    | 감정표현 삭제 |
+```http
+Content-Type : application/json
+Authorization: token
+```
 
 
 
-## Calendar
+### 응답 바디 
 
-| 메소드 | 경로                                   | 설명                                  |
-| ------ | -------------------------------------- | ------------------------------------- |
-| GET    | /calendar/month/{dateStr}              | 월별 일정 조회                        |
-| GET    | /calendar/oneday/{dateStr}             | 일별 일정 조회                        |
-| GET    | /calendar/search                       | 일정 검색                             |
-| POST   | /calendar/{calendarType}               | 개인/가족 일정 추가 (type값으로 구분) |
-| PUT    | /calendar/{calendarType}/{calendarIdx} | 개인/가족 일정 수정                   |
-| DELETE | /calendar/{calendarType}/{calendarIdx} | 개인/가족 일정 삭제                   |
+#### 로그인 성공
+
+```json
+{
+     "status": 200,
+    "message": "로그인 성공",
+    "data": {
+        "token": 			"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJGQU1GQU0iLCJ1c2VyX2lkeCI6M30.EOYarH0M2a8G5YnJvN9sDrXHYDlvj9lri81lFOaQ7nY"
+        
+    }
+}
+```
+
+#### 로그인 실패
+
+```json
+{
+    "status": 400,
+    "message": "로그인 실패",
+    "data":null
+}
+```
+
+#### DB 에러
+
+```json
+{
+  "status": 600,
+  "message": "데이터베이스 에러",
+  "data": null
+}
+```
+
+#### INTERNAL SERVER ERROR
+
+```
+{
+    "status": 500,
+    "message": "서버 내부 에러",
+    "data": null
+}
+```
 
 
 
-## Anniversary
+## 회원 조회 
 
-| 메소드 | 경로                           | 설명                  |
-| ------ | ------------------------------ | --------------------- |
-| GET    | /anniversary                   | 기념일 전체 목록 조회 |
-| POST   | /anniversary/{anniversaryType} | 기념일 추가           |
-| PUT    | /anniversary/{anniversaryIdx}  | 기념일 수정           |
-| DELETE | /anniversary                   | 기념일 삭제           |
+| 메소드 | 경로   | 설명           |
+| ------ | ------ | -------------- |
+| GET    | /users | 회원 정보 조회 |
+
+### 요청헤더
+
+```http
+Content-Type : application/json
+Authorization: token
+```
+
+### 응답 바디 
+
+#### 회원 조회(자기 자신이 조회 했을 경우)
+
+```json
+{
+    "status":200,
+    "message": "회원 정보 조회 성공 ",
+    "data":{
+        "userId": "tnwjddl",
+        "userName": "sujung",
+        "userPhone": "01062975008",
+        "birthday": "1995-05-31T00:00:00",
+        "sexType": 0,
+        "statusMessage": null,
+        "profilePhoto": null,
+        "backPhoto": null,
+        "groupIdx": 0
+
+    }
+}
+```
+
+#### 회원 조회 실패
+
+```json
+{
+  "status":401,
+  "message": "인증실패",
+  "data": null
+}
+```
+
+#### DB 에러
+
+```json
+{
+  "status":600,
+  "message": "데이터베이스 에러",
+  "data": null
+}
+```
+
+
+
+## 그룹 회원 조회 
+
+| 메소드 | 경로                   | 설명                |
+| ------ | ---------------------- | ------------------- |
+| GET    | /users/groups/groupIdx | 그룹 회원 정보 조회 |
+
+### 요청헤더
+
+```http
+Content-Type : application/json
+Authorization: token
+```
+
+
+
+### 응답 바디 
+
+#### 그룹 회원 조회 성공
+
+```json
+{
+    "status": 200,
+    "message": "그룹 회원 조회 성공",
+    "data": [
+        {
+            "userIdx": 3,
+            "userId": "jby",
+            "userPw": "e3e36f9a00dd9a42a7f18a2824f395786398553d01378e05f4321110cb14357b",
+            "userName": "jack",
+            "userPhone": "01038903616",
+            "birthday": "1993-11-07T00:00:00",
+            "sexType": 1,
+            "statusMessage": null,
+            "profilePhoto": null,
+            "backPhoto": null,
+            "groupIdx": -1
+        },
+        {
+            "userIdx": 4,
+            "userId": "bnnbgt",
+            "userPw": "246954e31bac5dea1aa9712058e77bbb26486ae3e3769b153b4752300733c672",
+            "userName": "yeeun",
+            "userPhone": "01095212318",
+            "birthday": "1995-02-02T00:00:00",
+            "sexType": 0,
+            "statusMessage": null,
+            "profilePhoto": null,
+            "backPhoto": null,
+            "groupIdx": -1
+        },
+        {
+            "userIdx": 5,
+            "userId": "hater",
+            "userPw": "c13b0c8d56c24816cfd20d94a37c9dd2ec28b80fd0f4921c226bbc86bdf00315",
+            "userName": "yoori",
+            "userPhone": "01027835088",
+            "birthday": "1991-08-19T00:00:00",
+            "sexType": 0,
+            "statusMessage": null,
+            "profilePhoto": null,
+            "backPhoto": null,
+            "groupIdx": -1
+        }
+    ]
+}
+
+```
+
+#### 그룹 회원 조회 실패
+
+```json
+{
+ 	"status": 404,
+    "message": "그룹 회원을 찾을 수 없습니다.",
+    "data": null
+}
+```
+
+#### 인증 실패
+
+```
+{
+    "status": 401,
+    "message": "인증 실패",
+    "data": null
+}
+```
+
+#### DB 에러
+
+```json
+{
+  "status":600,
+  "message": "데이터베이스 에러",
+  "data": null
+}
+```
+
+
+
+#### INTERNAL SERVER ERROR
+
+```
+{
+    "status":500,
+    "message":"서버 내부 에러",
+    "data": null
+}
+```
+
+
+
+## 
+
+## 회원정보 수정
+
+| 메소드 | 경로   | 설명           |
+| ------ | ------ | -------------- |
+| PUT    | /users | 회원 정보 수정 |
+
+
+
+### 요청헤더
+
+```http
+Content-type: multipart/form
+Authorization: token
+```
+
+### 요청 바디 
+
+- 요청하지 않은 값은 자동으로 이전 값으로 반영 
+
+```json
+{
+    "userName":"Kangsujung",
+    "birthday":1995-05-31T00:00,
+    "userPhone":"01062975008",
+    "sextype":0,
+    "statusMessage":"Hi",
+    "profilePhoto":file,
+    "backPhoto":file  
+    
+}
+```
+
+### 응답 바디
+
+#### 회원 정보 수정 성공
+
+```json
+{
+  	"status":204,
+    "message": "회원 정보 수정 성공",
+    "data": null
+}
+```
+
+#### 회원 정보 수정 실패
+
+```json
+{
+  "status":400,
+  "message": "회원 정보 수정 실패",
+  "data": null
+}
+```
+
+#### 인증 실패
+
+```json
+{
+  "status":401,
+  "message": "인증 실패",
+  "data": null
+}
+```
+
+#### DB에러
+
+```json
+{
+  "status":600,
+  "message": "데이터베이스 에러",
+  "data": null
+}
+```
+
+#### INTERNAL SERVER ERROR
+
+```
+{
+    "status":500,
+    "message":"서버 내부 에러",
+    "data": null
+}
+
+```
+
+
+
+## 비밀번호 확인
+
+| 메소드 | 경로            | 설명          |
+| ------ | --------------- | ------------- |
+| POST   | /users/password | 비밀번호 확인 |
+
+### 요청헤더
+
+```http
+Content-type: application/json
+Authorization: token
+```
+
+### 요청 바디 
+
+- 요청하지 않은 값은 자동으로 이전 값으로 반영 
+
+```json
+{
+    "userPw":"rnrn45"
+    
+}
+```
+
+### 응답 바디
+
+#### 비밀번호 일치
+
+```json
+{
+  	"status":200,
+    "message": "비밀번호가 일치합니다.",
+    "data": null
+}
+```
+
+#### 비밀번호 불일치
+
+```json
+{
+  "status":401,
+  "message": "비밀번호가 틀렸습니다.",
+  "data": null
+}
+```
+
+#### 인증 실패
+
+```json
+{
+  "status":404,
+  "message": "회원을 찾을 수 없습니다.",
+  "data": null
+}
+```
+
+#### DB에러
+
+```json
+{
+  "status":600,
+  "message": "데이터베이스 에러",
+  "data": null
+}
+```
+
+#### INTERNAL SERVER ERROR
+
+```
+{
+    "status":500,
+    "message":"서버 내부 에러",
+    "data": null
+}
+
+```
+
+
+
+## 비밀번호 수정
+
+| 메소드 | 경로            | 설명          |
+| ------ | --------------- | ------------- |
+| PUT    | /users/password | 비밀번호 수정 |
+
+### 요청헤더
+
+```http
+Content-type: application/json
+Authorization: token
+```
+
+### 요청 바디 
+
+- 요청하지 않은 값은 자동으로 이전 값으로 반영 
+
+```json
+{
+    "userPw":"rkdrkd12"
+    
+}
+```
+
+### 응답 바디
+
+#### 비밀번호 수정 성공
+
+```json
+{
+  	"status":204,
+    "message": "비밀번호 수정 성공",
+    "data": null
+}
+```
+
+#### 인증 실패
+
+```json
+{
+  "status":404,
+  "message": "회원을 찾을 수 없습니다.",
+  "data": null
+}
+```
+
+#### DB에러
+
+```json
+{
+  "status":600,
+  "message": "데이터베이스 에러",
+  "data": null
+}
+```
+
+#### INTERNAL SERVER ERROR
+
+```
+{
+    "status":500,
+    "message":"서버 내부 에러",
+    "data": null
+}
+
+```
+
+
+
+## 회원 탈퇴
+
+| 메소드 | 경로   | 설명      |
+| ------ | ------ | --------- |
+| DELETE | /users | 회원 탈퇴 |
+
+
+
+### 요청헤더
+
+```http
+Content-type: application/json
+Authorization: token
+```
+
+### 응답 바디 
+
+#### 회원 탈퇴 성공
+
+```json
+{
+    "status": 204,
+    "message": "회원 탈퇴 성공",
+    "data": null
+}
+```
+
+#### 회원 조회 실패 
+
+```json
+{
+    "status": 404,
+    "message": "회원을 찾을 수 없습니다.",
+    "data": null
+}
+```
+
+#### 인증 실패
+
+```json
+{
+  "status":401,
+  "message": "인증 실패",
+  "data": null
+}
+```
+
+#### DB에러
+
+```json
+{
+  "status":600,
+  "message": "데이터베이스 에러",
+  "data": null
+}
+```
+
+#### INTERNAL SERVER ERROR
+
+```
+{
+    "status":500,
+    "message":"서버 내부 에러",
+    "data": null
+}
+
+```
+
+
+
+## 로그 아웃
+
+| 메소드 | 경로    | 설명       |
+| ------ | ------- | ---------- |
+| POST   | /logout | 로그아웃 * |
+
+### 요청헤더
+
+```http
+Content-type: application/json
+Authorization: token
+```
+
+
+
+### 응답 바디
+
+#### 로그아웃 성공
+
+```json
+{
+  	"status":200,
+    "message":"로그아웃 성공",
+    "data": null
+}
+```
+
+#### 인증 실패
+
+```json
+{
+  "status":401,
+  "message": "인증 실패",
+  "data": null
+}
+```
+
+#### 
