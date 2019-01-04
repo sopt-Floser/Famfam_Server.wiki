@@ -26,21 +26,29 @@ Authorization: token
     "data": [
         {
             "anniversaryIdx": 1,
-            "content": "지은님의 생일",
+            "content": "지은 생일",
             "date": "1996-09-09T00:00:00",
-            "anniversaryType": 1,
+            "anniversaryType": 0,
             "groupIdx": 2
         },
         {
             "anniversaryIdx": 2,
-            "content": "늦둥이님의 생일",
+            "content": "늦둥이 생일",
             "date": "2018-12-09T00:00:00",
-            "anniversaryType": 1,
+            "anniversaryType": 0,
             "groupIdx": 2
         }
     ]
 }
 ```
+
+| 필드            | 타입          | 필수여부 | 설명                                                         |
+| --------------- | ------------- | -------- | ------------------------------------------------------------ |
+| anniversaryIdx  | Int           | Required | 기념일 index                                                 |
+| content         | String        | Required | 기념일 내용                                                  |
+| date            | LocalDateTime | Required | 기념일 날짜                                                  |
+| anniversaryType | Int           | Required | 기념일 타입<br />기본정보 생일 0 / 추가 생일 1 / 결혼기념일 2 / 기타  3 |
+| groupIdx        | Int           | Required | 그룹 index                                                   |
 
 #### 유효하지 않은 회원
 
@@ -80,6 +88,10 @@ Authorization: token
 | ------ | ------------------------------ | ----------- |
 | POST   | /anniversary/{anniversaryType} | 기념일 추가 |
 
+| 필드            | 타입 | 필수여부 | 설명                                                  |
+| --------------- | ---- | -------- | ----------------------------------------------------- |
+| anniversaryType | Int  | Required | 기념일 타입<br />추가 생일 1 / 결혼기념일 2 / 기타  3 |
+
 ### 요청헤더
 
 ```http
@@ -89,12 +101,19 @@ Authorization: token
 
 ### 요청 바디
 
+- 결혼기념일의 경우 content 생략
+
 ```json
 {
     "content": "댕댕이 생일",
     "dateStr": "2015-09-01T00:00:00"
 }
 ```
+
+| 필드    | 타입   | 필수여부 | 설명        |
+| ------- | ------ | -------- | ----------- |
+| content | String | Required | 기념일 내용 |
+| dateStr | String | Required | 기념일 날짜 |
 
 
 
@@ -158,6 +177,10 @@ Authorization: token
 | ------ | ----------------------------- | ----------- |
 | PUT    | /anniversary/{anniversaryIdx} | 기념일 수정 |
 
+| 필드           | 타입 | 필수여부 | 설명         |
+| -------------- | ---- | -------- | ------------ |
+| anniversaryIdx | Int  | Required | 기념일 index |
+
 ### 요청헤더
 
 ```http
@@ -173,7 +196,11 @@ Authorization: token
 }
 ```
 
+| 필드    | 타입   | 필수여부 | 설명        |
+| ------- | ------ | -------- | ----------- |
+| dateStr | String | Required | 기념일 날짜 |
 
+### 
 
 ### 응답 바디 
 
@@ -250,7 +277,11 @@ Authorization: token
 }
 ```
 
+| 필드           | 타입  | 필수여부 | 설명         |
+| -------------- | ----- | -------- | ------------ |
+| anniversaryIdx | Int[] | Required | 기념일 index |
 
+### 
 
 ### 응답 바디 
 
