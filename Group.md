@@ -1,10 +1,14 @@
 # Group 
 
+
+
 ## 그룹 생성
 
 | 메소드 | 경로    | 설명      |
 | ------ | ------- | --------- |
 | POST   | /groups | 그룹 생성 |
+
+
 
 ### 요청헤더
 
@@ -58,26 +62,36 @@ Authorization: token
 
 
 
+
+
 ## 그룹 참여
 
 | 메소드 | 경로         | 설명      |
 | ------ | ------------ | --------- |
 | POST   | /groups/join | 그룹 참여 |
 
+
+
 ### 요청헤더
 
 ```http
-Content-Type : application/json
 Authorization: token
+Content-Type :application/json
 ```
 
 ### 요청 바디 
 
 ```json
 {
-    "code":12345
+    "code": "4587e8d4389c"
 }
 ```
+
+##### Parameters
+
+| 필드 | 타입   | 필수여부 | 설명      |
+| ---- | ------ | -------- | --------- |
+| code | String | Required | 초대 코드 |
 
 
 
@@ -125,26 +139,36 @@ Authorization: token
 
 
 
+
+
 ## 그룹 수정
 
 | 메소드 | 경로    | 설명      |
 | ------ | ------- | --------- |
 | PUT    | /groups | 그룹 수정 |
 
+
+
 ### 요청헤더
 
 ```http
-Content-Type : multipart/form-data
 Authorization: token
+Content-Type : multipart/form-data
 ```
 
 ### 요청 바디 
 
 ```json
 {
-    "homePhoto":file
+    "homePhoto": file
 }
 ```
+
+##### Parameters
+
+| 필드      | 타입 | 필수여부 | 설명                           |
+| --------- | ---- | -------- | ------------------------------ |
+| homePhoto | File | Optional | 그룹 배경 사진, Default : null |
 
 
 
@@ -192,11 +216,15 @@ Authorization: token
 
 
 
+
+
 ## 그룹 탈퇴
 
 | 메소드 | 경로             | 설명      |
 | ------ | ---------------- | --------- |
 | DELETE | /groups/withdraw | 그룹 탈퇴 |
+
+
 
 ### 요청헤더
 
@@ -250,16 +278,19 @@ Authorization: token
 
 
 
+
+
 ## 그룹 초대 코드 생성/조회
 
 | 메소드 | 경로               | 설명                     |
 | ------ | ------------------ | ------------------------ |
 | GET    | /groups/invitation | 그룹 초대 코드 생성/조회 |
 
+
+
 ### 요청헤더
 
 ```http
-Content-Type : application/json
 Authorization: token
 ```
 
