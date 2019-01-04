@@ -8,6 +8,8 @@
 | ------ | ------------------------------- | -------------------------- |
 | GET    | /comments/contents/{contentIdx} | 해당 게시글 모든 댓글 조회 |
 
+##### Parameters
+
 | 필드       | 타입 | 필수여부 | 설명             |
 | ---------- | ---- | -------- | ---------------- |
 | contentIdx | int  | Required | 게시글 고유 번호 |
@@ -153,6 +155,8 @@ Authorization: token
 | ------ | ------------------------------- | --------- |
 | POST   | /comments/contents/{contentIdx} | 댓글 등록 |
 
+##### Parameters
+
 | 필드       | 타입 | 필수여부 | 설명             |
 | ---------- | ---- | -------- | ---------------- |
 | contentIdx | int  | Required | 게시글 고유 번호 |
@@ -173,6 +177,8 @@ Content-Type :application/json
     "content": "내용"
 }
 ```
+
+##### Parameters
 
 | 필드    | 타입   | 필수여부 | 설명 |
 | ------- | ------ | -------- | ---- |
@@ -232,6 +238,8 @@ Content-Type :application/json
 | ------ | ---------------------- | --------- |
 | PUT    | /comments/{commentIdx} | 댓글 수정 |
 
+##### Parameters
+
 | 필드       | 타입 | 필수여부 | 설명             |
 | ---------- | ---- | -------- | ---------------- |
 | contentIdx | int  | Required | 게시글 고유 번호 |
@@ -252,6 +260,8 @@ Content-Type :application/json
     "content": "내용"
 }
 ```
+
+##### Parameters
 
 | 필드    | 타입   | 필수여부 | 설명            |
 | ------- | ------ | -------- | --------------- |
@@ -311,6 +321,8 @@ Content-Type :application/json
 | ------ | ---------------------- | --------- |
 | DELTE  | /comments/{commentIdx} | 댓글 삭제 |
 
+##### Parameters
+
 | 필드       | 타입 | 필수여부 | 설명             |
 | ---------- | ---- | -------- | ---------------- |
 | contentIdx | int  | Required | 게시글 고유 번호 |
@@ -366,4 +378,3 @@ Authorization: token
     "data": null
 }
 ```
-
