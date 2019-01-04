@@ -160,7 +160,7 @@ Authorization: token
 
 ```json
 {
-	"content": "Test"
+    "content": "Test"
 }
 ```
 
