@@ -486,7 +486,7 @@ Authorization: token
 
 ```json
 {
-  	"status":200,
+    "status":200,
     "message": "회원 정보 수정 성공",
     "data": null
 }
@@ -570,7 +570,7 @@ Authorization: token
 
 ```json
 {
-  	"status":200,
+    "status":200,
     "message": "비밀번호가 일치합니다.",
     "data": null
 }
