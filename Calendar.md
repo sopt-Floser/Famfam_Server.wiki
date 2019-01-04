@@ -357,6 +357,7 @@ Authorization: token
 ### 요청 바디
 
 - 가족 일정의 경우 returningTime, dinner 생략
+- 요청하지 않은 값은 자동으로 이전 값으로 반영
 
 ```json
 {
