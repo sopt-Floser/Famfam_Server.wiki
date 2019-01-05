@@ -90,9 +90,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 400,
-  	"message": "모든 컨텐츠 조회 실패",
-  	"data": null
+    "status": 400,
+    "message": "모든 컨텐츠 조회 실패",
+    "data": null
 }
 ```
 
@@ -100,9 +100,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -179,13 +179,13 @@ Authorization: token
 }
 ```
 
-#### 해당 컨텐츠 조회 성공 실패
+#### 해당 컨텐츠 조회 실패
 
 ```json
 {
-  	"status": 400,
-  	"message": "게시글 조회 실패",
-  	"data": null
+    "status": 400,
+    "message": "게시글 조회 실패",
+    "data": null
 }
 ```
 
@@ -193,9 +193,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -243,13 +243,13 @@ Authorization: token
 }
 ```
 
-#### 해당 컨텐츠 조회 성공 실패
+#### 해당 컨텐츠 조회 실패
 
 ```json
 {
-  	"status": 400,
-  	"message": "게시글 조회 실패",
-  	"data": null
+    "status": 400,
+    "message": "게시글 조회 실패",
+    "data": null
 }
 ```
 
@@ -257,9 +257,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -326,9 +326,9 @@ Content-Type : multipart/form-data
 
 ```json
 {
-  	"status": 400,
-  	"message": "게시글 업로드 실패",
-  	"data": null
+    "status": 400,
+    "message": "게시글 업로드 실패",
+    "data": null
 }
 ```
 
@@ -336,9 +336,9 @@ Content-Type : multipart/form-data
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -409,9 +409,9 @@ Content-Type :application/json
 
 ```json
 {
-  	"status": 400,
-  	"message": "게시글 수정 실패",
-  	"data": null
+    "status": 400,
+    "message": "게시글 수정 실패",
+    "data": null
 }
 ```
 
@@ -419,9 +419,9 @@ Content-Type :application/json
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -477,9 +477,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 400,
-  	"message": "게시글 삭제 실패",
-  	"data": null
+    "status": 400,
+    "message": "게시글 삭제 실패",
+    "data": null
 }
 ```
 
@@ -487,9 +487,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
