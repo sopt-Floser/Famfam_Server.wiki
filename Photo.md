@@ -67,9 +67,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 400,
-  	"message": "사진 조회 실패",
-  	"data": null
+    "status": 400,
+    "message": "사진 조회 실패",
+    "data": null
 }
 ```
 
@@ -77,9 +77,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
