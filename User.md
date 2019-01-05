@@ -20,12 +20,12 @@ Content-Type : application/json
 
 ```json
 {
-    "userName":"sujung",
-    "userId":"tnwjddl",
-    "userPw":"rnrn45",
-    "userPhone":"01062975008",
-    "birthday":"1995-05-31T00:00",
-    "sexType":0
+    "userName": "sujung",
+    "userId": "tnwjddl",
+    "userPw": "rnrn45",
+    "userPhone": "01012345678",
+    "birthday": "1995-01-01T00:00",
+    "sexType": 0
 }       
 ```
 
@@ -53,8 +53,8 @@ Content-Type : application/json
     "data": {
         "userId": "tnwjddl",
         "userName": "sujung",
-        "userPhone": "01062975008",
-        "birthday": "1995-05-31T00:00:00",
+        "userPhone": "01012345678",
+    	"birthday": "1995-01-01T00:00",
         "sexType": 0,
         "statusMessage": "상태메세지를 등록하세요.",
         "profilePhoto": null,
@@ -218,8 +218,8 @@ Content-Type : application/json
         "user": {
             "userId": "tnwjddl",
             "userName": "sujung",
-            "userPhone": "01062975008",
-            "birthday": "1995-05-31T00:00:00",
+            "userPhone": "01012345678",
+    		"birthday": "1995-01-01T00:00",
             "sexType": 0,
             "statusMessage": "상태메세지를 등록하세요.",
             "profilePhoto": null,
@@ -294,8 +294,8 @@ Authorization: token
         "user": {
             "userId": "tnwjddl",
             "userName": "sujung",
-            "userPhone": "01062975008",
-            "birthday": "1995-05-31T00:00:00",
+            "userPhone": "01012345678",
+    		"birthday": "1995-01-01T00:00",
             "sexType": 0,
             "statusMessage": "상태메세지를 등록하세요.",
             "profilePhoto": null,
@@ -368,8 +368,8 @@ Authorization: token
     "data":{
         "userId": "tnwjddl",
         "userName": "sujung",
-        "userPhone": "01062975008",
-        "birthday": "1995-05-31T00:00:00",
+        "userPhone": "01012345678",
+    	"birthday": "1995-01-01T00:00",
         "sexType": 0,
         "statusMessage": null,
         "profilePhoto": null,
@@ -536,7 +536,7 @@ Content-type: multipart/form
 ```json
 {
     "userName": "Kangsujung",
-    "birthday": "1995-05-31T00:00",
+    "birthday": "1995-05-01T00:00",
     "sextype": 0,
     "statusMessage": "Hi",
     "profilePhoto": file,
@@ -632,7 +632,7 @@ Content-Type : application/json
 
 ```json
 {
-    "userPw":"rnrn45"
+    "userPw": "rnrn45"
 }
 ```
 
@@ -709,7 +709,7 @@ Authorization: token
 
 ```json
 {
-    "userPw":"rkdrkd12"
+    "userPw": "rkdrkd12"
 }
 ```
 
