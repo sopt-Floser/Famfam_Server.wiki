@@ -34,9 +34,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 400,
-  	"message": "그룹 생성 실패",
-  	"data": null
+    "status": 400,
+    "message": "그룹 생성 실패",
+    "data": null
 }
 ```
 
@@ -44,9 +44,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -111,9 +111,9 @@ Content-Type :application/json
 
 ```json
 {
-  	"status": 400,
-  	"message": "그룹 참여 실패",
-  	"data": null
+    "status": 400,
+    "message": "그룹 참여 실패",
+    "data": null
 }
 ```
 
@@ -121,9 +121,9 @@ Content-Type :application/json
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -188,9 +188,9 @@ Content-Type : multipart/form-data
 
 ```json
 {
-  	"status": 400,
-  	"message": "그룹 수정 실패",
-  	"data": null
+    "status": 400,
+    "message": "그룹 수정 실패",
+    "data": null
 }
 ```
 
@@ -198,9 +198,9 @@ Content-Type : multipart/form-data
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -250,9 +250,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 400,
-  	"message": "그룹 탈퇴 실패",
-  	"data": null
+    "status": 400,
+    "message": "그룹 탈퇴 실패",
+    "data": null
 }
 ```
 
@@ -260,9 +260,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -317,9 +317,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 400,
-  	"message": "초대코드 생성 실패",
-  	"data": null
+    "status": 400,
+    "message": "초대코드 생성 실패",
+    "data": null
 }
 ```
 
@@ -327,9 +327,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
