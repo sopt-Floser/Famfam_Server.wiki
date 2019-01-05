@@ -68,9 +68,9 @@ Content-Type : application/json
 
 ```json
 {
-  	"status": 400,
-  	"message": "아이디 중복",
-  	"data": null
+    "status": 400,
+    "message": "아이디 중복",
+    "data": null
 }
 ```
 
@@ -78,9 +78,9 @@ Content-Type : application/json
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -154,9 +154,9 @@ Content-Type : application/json
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -246,9 +246,9 @@ Content-Type : application/json
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -321,9 +321,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -384,9 +384,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 401,
-  	"message": "인증실패",
-  	"data": null
+    "status": 401,
+    "message": "인증실패",
+    "data": null
 }
 ```
 
@@ -394,9 +394,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -474,7 +474,7 @@ Authorization: token
 
 ```json
 {
- 	"status": 404,
+    "status": 404,
     "message": "그룹이 존재하지 않습니다.",
     "data": null
 }
@@ -494,9 +494,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -573,9 +573,9 @@ Content-type: multipart/form
 
 ```json
 {
-  	"status": 400,
-  	"message": "회원 정보 수정 실패",
-  	"data": null
+    "status": 400,
+    "message": "회원 정보 수정 실패",
+    "data": null
 }
 ```
 
@@ -583,9 +583,9 @@ Content-type: multipart/form
 
 ```json
 {
-  	"status": 401,
-  	"message": "인증 실패",
-  	"data": null
+    "status": 401,
+    "message": "인증 실패",
+    "data": null
 }
 ```
 
@@ -593,9 +593,9 @@ Content-type: multipart/form
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -660,9 +660,9 @@ Content-Type : application/json
 
 ```json
 {
-  	"status": 401,
-  	"message": "비밀번호가 틀렸습니다.",
-  	"data": null
+    "status": 401,
+    "message": "비밀번호가 틀렸습니다.",
+    "data": null
 }
 ```
 
@@ -670,9 +670,9 @@ Content-Type : application/json
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -727,7 +727,7 @@ Authorization: token
 
 ```json
 {
-  	"status": 200,
+    "status": 200,
     "message": "비밀번호 수정 성공",
     "data": null
 }
@@ -737,9 +737,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 404,
-  	"message": "회원을 찾을 수 없습니다.",
-  	"data": null
+    "status": 404,
+    "message": "회원을 찾을 수 없습니다.",
+    "data": null
 }
 ```
 
@@ -747,9 +747,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -809,9 +809,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 401,
-  	"message": "인증 실패",
-  	"data": null
+    "status": 401,
+    "message": "인증 실패",
+    "data": null
 }
 ```
 
@@ -819,9 +819,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -861,7 +861,7 @@ Authorization: token
 
 ```json
 {
-  	"status": 200,
+    "status": 200,
     "message": "로그아웃 성공",
     "data": null
 }
@@ -872,7 +872,7 @@ Authorization: token
 ```json
 {
     "status": 401,
-  	"message": "인증 실패",
+    "message": "인증 실패",
     "data": null
 }
 ```
