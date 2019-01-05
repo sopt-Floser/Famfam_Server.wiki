@@ -52,9 +52,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 400,
-  	"message": "감정표현 조회 실패",
-  	"data": null
+    "status": 400,
+    "message": "감정표현 조회 실패",
+    "data": null
 }
 ```
 
@@ -62,9 +62,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -116,9 +116,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 400,
-  	"message": "감정표현 조회 실패",
-  	"data": null
+    "status": 400,
+    "message": "감정표현 조회 실패",
+    "data": null
 }
 ```
 
@@ -126,9 +126,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -181,13 +181,13 @@ Content-Type :application/json
 | type | int  | Required | 감정표현 타입 |
 
 ```java
-switch(type) {
-    case 0 : return "웃음";
-    case 1 : return "반짝";
-    case 2 : return "슬픔";
-    case 3 : return "하트";
-    default : return "??";
-}
+/**	
+*	정의되지 않음
+*	0 : 웃음
+*	1 : 슬픔
+*	2 : 놀람
+*	3 : 하트
+*/
 ```
 
 
@@ -218,9 +218,9 @@ switch(type) {
 
 ```json
 {
-  	"status": 400,
-  	"message": "감정표현 추가 실패",
-  	"data": null
+    "status": 400,
+    "message": "감정표현 추가 실패",
+    "data": null
 }
 ```
 
@@ -228,9 +228,9 @@ switch(type) {
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
@@ -286,9 +286,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 400,
-  	"message": "감정표현 삭제 실패",
-  	"data": null
+    "status": 400,
+    "message": "감정표현 삭제 실패",
+    "data": null
 }
 ```
 
@@ -296,9 +296,9 @@ Authorization: token
 
 ```json
 {
-  	"status": 600,
-  	"message": "데이터베이스 에러",
-  	"data": null
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
 }
 ```
 
