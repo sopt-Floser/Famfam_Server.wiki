@@ -385,7 +385,7 @@ Authorization: token
 ```json
 {
     "status": 401,
-    "message": "인증실패",
+    "message": "인증 실패",
     "data": null
 }
 ```
