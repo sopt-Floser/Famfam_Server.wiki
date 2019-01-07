@@ -1,8 +1,6 @@
 [Home](https://github.com/sopt-Floser/Famfam_Server/wiki)
-
 ***
-
-[URI](hhttps://github.com/sopt-Floser/Famfam_Server/wiki/URI)
+[URI](https://github.com/sopt-Floser/Famfam_Server/wiki/URI)
 ***
 
 * [Group](https://github.com/sopt-Floser/Famfam_Server/wiki/Group)
