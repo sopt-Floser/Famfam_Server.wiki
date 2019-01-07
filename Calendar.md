@@ -6,9 +6,13 @@
 | ------ | ------------------------- | -------------- |
 | GET    | /calendar/month/{dateStr} | 월별 일정 조회 |
 
+##### Parameters
+
 | 필드    | 타입   | 필수여부 | 설명                            |
 | ------- | ------ | -------- | ------------------------------- |
 | dateStr | String | Required | 일정 날짜<br />YYYY-MM-01T00:00 |
+
+
 
 ### 요청헤더
 
@@ -63,20 +67,22 @@ Authorization: token
 }
 ```
 
+##### Parameters
+
 | 필드            | 타입          | 필수여부 | 설명                                                         |
 | --------------- | ------------- | -------- | ------------------------------------------------------------ |
-| calendarIdx     | Int           | Required | 개인/가족 캘린더 index                                       |
+| calendarIdx     | Int           | Required | 개인/가족 캘린더 고유 번호                                   |
 | startDate       | LocalDateTime | Required | 개인/가족 일정 시작일                                        |
 | endDate         | LocalDateTime | Required | 개인/가족 일정 종료일                                        |
 | allDate         | String        | Required | 개인/가족 일정 모든 날짜                                     |
 | content         | String        | Required | 개인/가족 일정, 기념일 내용                                  |
 | returningTime   | Int           | Optional | 개인 일정 귀가 시간<br />10시 이전 1 / 10시~12시 2 / <br />12시 이후 3 / 미설정 0 |
 | dinner          | Int           | Optional | 개인 일정 저녁 식사 여부<br />함께 식사 1 / 따로 식사 2 / 미설정 0 |
-| userIdx         | Int           | Required | 개인/가족 일정 사용자 index                                  |
-| anniversaryIdx  | Int           | Required | 기념일 index                                                 |
+| userIdx         | Int           | Required | 개인/가족 일정 회원 고유번호                                 |
+| anniversaryIdx  | Int           | Required | 기념일 고유 번호                                             |
 | date            | LocalDateTime | Required | 기념일 날짜                                                  |
 | anniversaryType | Int           | Required | 기념일 타입<br />기본정보 생일 0 / 추가 생일 1 / <br />결혼기념일 2 / 기타  3 |
-| groupIdx        | Int           | Required | 그룹 index                                                   |
+| groupIdx        | Int           | Required | 그룹 고유 번호                                               |
 
 #### DB 에러
 
@@ -106,9 +112,13 @@ Authorization: token
 | ------ | -------------------------- | -------------- |
 | GET    | /calendar/oneday/{dateStr} | 일별 일정 조회 |
 
+##### Parameters
+
 | 필드    | 타입   | 필수여부 | 설명                            |
 | ------- | ------ | -------- | ------------------------------- |
 | dateStr | String | Required | 일정 날짜<br />YYYY-MM-DDT00:00 |
+
+
 
 ### 요청헤더
 
@@ -172,6 +182,8 @@ Authorization: token
 | ------ | ---------------- | --------- |
 | GET    | /calendar/search | 일정 검색 |
 
+
+
 ### 요청헤더
 
 ```http
@@ -183,15 +195,17 @@ Authorization: token
 
 ```json
 {
-    "content": "Test"
+	"content": "Test"
 }
 ```
+
+##### Parameters
 
 | 필드    | 타입   | 필수여부 | 설명                        |
 | ------- | ------ | -------- | --------------------------- |
 | content | String | Required | 개인/가족 일정, 기념일 내용 |
 
-#### 
+
 
 ### 응답 바디 
 
@@ -257,9 +271,13 @@ Authorization: token
 | ------ | ------------------------ | ------------------- |
 | POST   | /calendar/{calendarType} | 개인/가족 일정 추가 |
 
+##### Parameters
+
 | 필드         | 타입 | 필수여부 | 설명                             |
 | ------------ | ---- | -------- | -------------------------------- |
 | calendarType | Int  | Required | 캘린더 타입<br />개인 1 / 가족 2 |
+
+
 
 ### 요청헤더
 
@@ -274,13 +292,15 @@ Authorization: token
 
 ```json
 {
-    "startDate": "2018-12-31T00:00",
-    "endDate": "2019-01-01T00:00",
-    "content": "새해복 많이 받으세요.",
-    "returningTime": 2,
-    "dinner": 1
+	"startDate": "2018-12-31T00:00",
+	"endDate": "2019-01-01T00:00",
+	"content": "새해복 많이 받으세요.",
+	"returningTime": 2,
+	"dinner": 1
 }
 ```
+
+##### Parameters
 
 | 필드          | 타입   | 필수여부 | 설명                                                         |
 | ------------- | ------ | -------- | ------------------------------------------------------------ |
@@ -290,7 +310,7 @@ Authorization: token
 | returningTime | Int    | Optional | 개인 일정 귀가 시간<br />10시 이전 1 / 10시~12시 2 / <br />12시 이후 3 / 미설정 0 |
 | dinner        | Int    | Optional | 개인 일정 저녁 식사 여부<br />함께 식사 1 / 따로 식사 2 / 미설정 0 |
 
-#### 
+
 
 ### 응답 바디 
 
@@ -352,10 +372,14 @@ Authorization: token
 | ------ | -------------------------------------- | ------------------- |
 | PUT    | /calendar/{calendarType}/{calendarIdx} | 개인/가족 일정 수정 |
 
+##### Parameters
+
 | 필드         | 타입 | 필수여부 | 설명                             |
 | ------------ | ---- | -------- | -------------------------------- |
 | calendarType | Int  | Required | 캘린더 타입<br />개인 1 / 가족 2 |
-| calendarIdx  | Int  | Required | 개인/가족 캘린더 index           |
+| calendarIdx  | Int  | Required | 개인/가족 캘린더 고유 번호       |
+
+
 
 ### 요청헤더
 
@@ -371,13 +395,15 @@ Authorization: token
 
 ```json
 {
-    "startDate": "2018-12-31T00:00",
-    "endDate": "2019-01-01T00:00",
-    "content": "새해복 많이 받으세요.",
-    "returningTime": 2,
-    "dinner": 1
+	"startDate": "2018-12-31T00:00",
+	"endDate": "2019-01-01T00:00",
+	"content": "새해복 많이 받으세요.",
+	"returningTime": 2,
+	"dinner": 1
 }
 ```
+
+##### Parameters
 
 | 필드          | 타입   | 필수여부 | 설명                                                         |
 | ------------- | ------ | -------- | ------------------------------------------------------------ |
@@ -387,7 +413,7 @@ Authorization: token
 | returningTime | Int    | Optional | 개인 일정 귀가 시간<br />10시 이전 1 / 10시~12시 2 / <br />12시 이후 3 / 미설정 0 |
 | dinner        | Int    | Optional | 개인 일정 저녁 식사 여부<br />함께 식사 1 / 따로 식사 2 / 미설정 0 |
 
-#### 
+
 
 ### 응답 바디 
 
@@ -449,10 +475,14 @@ Authorization: token
 | ------ | -------------------------------------- | ------------------- |
 | DELETE | /calendar/{calendarType}/{calendarIdx} | 개인/가족 일정 삭제 |
 
+##### Parameters
+
 | 필드         | 타입 | 필수여부 | 설명                             |
 | ------------ | ---- | -------- | -------------------------------- |
 | calendarType | Int  | Required | 캘린더 타입<br />개인 1 / 가족 2 |
-| calendarIdx  | Int  | Required | 개인/가족 캘린더 index           |
+| calendarIdx  | Int  | Required | 개인/가족 캘린더 고유 번호       |
+
+
 
 ### 요청헤더
 
