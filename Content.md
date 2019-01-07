@@ -1,7 +1,5 @@
 # Content
 
-
-
 ## 모든 컨텐츠 조회
 
 | 메소드 | 경로                                      | 설명             |
@@ -40,14 +38,14 @@ Authorization: token
                     {
                         "photoIdx": 2,
                         "photoName": "https://s3.ap-northeast-2.amazonaws.com/testfamfam/origin/5974051899414560b85638dc6c0abb7c.png",
-                        "createdDate": "2019-01-04T21:53:29",
+                        "createdAt": "2019-01-04T21:53:29",
                         "contentIdx": 2,
                         "userIdx": 1
                     },
                     {
                         "photoIdx": 3,
                         "photoName": "https://s3.ap-northeast-2.amazonaws.com/testfamfam/origin/8964521dcfb94e1caa6b5b8c85a455d7.png",
-                        "createdDate": "2019-01-04T21:53:30",
+                        "createdAt": "2019-01-04T21:53:30",
                         "contentIdx": 2,
                         "userIdx": 1
                     }
@@ -55,7 +53,7 @@ Authorization: token
                 "content": {
                     "contentIdx": 2,
                     "content": "내용2",
-                    "createdDate": "2019-01-04T21:53:29",
+                    "createdAt": "2019-01-04T21:53:29",
                     "commentCount": 0,
                     "userIdx": 1,
                     "groupIdx": 2
@@ -66,7 +64,7 @@ Authorization: token
                     {
                         "photoIdx": 1,
                         "photoName": "https://s3.ap-northeast-2.amazonaws.com/testfamfam/origin/5b97761273b043d8a26027c59d64fe59.png",
-                        "createdDate": "2019-01-04T17:48:45",
+                        "createdAt": "2019-01-04T17:48:45",
                         "contentIdx": 1,
                         "userIdx": 1
                     }
@@ -74,7 +72,7 @@ Authorization: token
                 "content": {
                     "contentIdx": 1,
                     "content": "내용1",
-                    "createdDate": "2019-01-04T17:48:45",
+                    "createdAt": "2019-01-04T17:48:45",
                     "commentCount": 0,
                     "userIdx": 1,
                     "groupIdx": 2
@@ -86,12 +84,35 @@ Authorization: token
 }
 ```
 
-#### 모든 컨텐츠 조회 실패
+##### Parameters
+
+| 필드         | 타입          | 필수여부 | 설명               |
+| ------------ | ------------- | -------- | ------------------ |
+| photoIdx     | int           | Required | 사진 고유 번호     |
+| photoName    | String        | Required | 사진 주소 이름     |
+| createdAt    | LocalDateTime | Required | 게시글/사진 등록일 |
+| contentIdx   | int           | Required | 게시글 고유 번호   |
+| userIdx      | int           | Required | 회원 고유 번호     |
+| content      | String        | Required | 게시글 내용        |
+| commentCount | int           | Required | 댓글 갯수          |
+| groupIdx     | int           | Required | 그룹 고유 번호     |
+
+#### 게시글이 존재하지 않음
 
 ```json
 {
-    "status": 400,
-    "message": "모든 컨텐츠 조회 실패",
+    "status": 204,
+    "message": "게시글을 찾을 수 없습니다.",
+    "data": null
+}
+```
+
+#### 유효하지 않은 회원의 접근
+
+```json
+{
+    "status": 404,
+    "message": "회원을 찾을 수 없습니다.",
     "data": null
 }
 ```
@@ -115,8 +136,6 @@ Authorization: token
     "data": null
 }
 ```
-
-
 
 
 
@@ -155,14 +174,14 @@ Authorization: token
             {
                 "photoIdx": 2,
                 "photoName": "https://s3.ap-northeast-2.amazonaws.com/testfamfam/origin/5974051899414560b85638dc6c0abb7c.png",
-                "createdDate": "2019-01-04T21:53:29",
+                "createdAt": "2019-01-04T21:53:29",
                 "contentIdx": 2,
                 "userIdx": 1
             },
             {
                 "photoIdx": 3,
                 "photoName": "https://s3.ap-northeast-2.amazonaws.com/testfamfam/origin/8964521dcfb94e1caa6b5b8c85a455d7.png",
-                "createdDate": "2019-01-04T21:53:30",
+                "createdAt": "2019-01-04T21:53:30",
                 "contentIdx": 2,
                 "userIdx": 1
             }
@@ -170,7 +189,7 @@ Authorization: token
         "content": {
             "contentIdx": 2,
             "content": "내용2",
-            "createdDate": "2019-01-04T21:53:29",
+            "createdAt": "2019-01-04T21:53:29",
             "commentCount": 0,
             "userIdx": 1,
             "groupIdx": 2
@@ -179,12 +198,12 @@ Authorization: token
 }
 ```
 
-#### 해당 컨텐츠 조회 실패
+#### 게시글이 존재하지 않음
 
 ```json
 {
-    "status": 400,
-    "message": "게시글 조회 실패",
+    "status": 204,
+    "message": "게시글을 찾을 수 없습니다.",
     "data": null
 }
 ```
@@ -208,8 +227,6 @@ Authorization: token
     "data": null
 }
 ```
-
-
 
 
 
@@ -243,12 +260,18 @@ Authorization: token
 }
 ```
 
-#### 해당 컨텐츠 조회 실패
+##### Parameters
+
+| 필드  | 타입 | 필수여부 | 설명        |
+| ----- | ---- | -------- | ----------- |
+| count | int  | Required | 게시글 갯수 |
+
+#### 유효하지 않은 회원의 접근
 
 ```json
 {
-    "status": 400,
-    "message": "게시글 조회 실패",
+    "status": 404,
+    "message": "회원을 찾을 수 없습니다.",
     "data": null
 }
 ```
@@ -275,8 +298,6 @@ Authorization: token
 
 
 
-
-
 ## 컨텐츠 작성
 
 | 메소드 | 경로      | 설명        |
@@ -291,6 +312,8 @@ Authorization: token
 Authorization: token
 Content-Type : multipart/form-data
 ```
+
+
 
 ### 요청 바디 
 
@@ -322,12 +345,12 @@ Content-Type : multipart/form-data
 }
 ```
 
-#### 해당 컨텐츠 작성 실패
+#### 컨텐츠 내용이 비어있음
 
 ```json
 {
     "status": 400,
-    "message": "게시글 업로드 실패",
+    "message": "NULL 에러",
     "data": null
 }
 ```
@@ -351,8 +374,6 @@ Content-Type : multipart/form-data
     "data": null
 }
 ```
-
-
 
 
 
@@ -377,6 +398,8 @@ Authorization: token
 Content-Type :application/json
 ```
 
+
+
 ### 요청 바디 
 
 ```json
@@ -387,9 +410,9 @@ Content-Type :application/json
 
 ##### Parameters
 
-| 필드    | 타입   | 필수여부 | 설명            |
-| ------- | ------ | -------- | --------------- |
-| content | String | Required | 수정 내용(전문) |
+| 필드    | 타입   | 필수여부 | 설명                   |
+| ------- | ------ | -------- | ---------------------- |
+| content | String | Required | 게시글 수정 내용(전문) |
 
 
 
@@ -405,12 +428,22 @@ Content-Type :application/json
 }
 ```
 
-#### 해당 컨텐츠 수정 실패
+#### 게시글이 존재하지 않음
+
+```json
+{
+    "status": 204,
+    "message": "게시글을 찾을 수 없습니다.",
+    "data": null
+}
+```
+
+#### 컨텐츠 내용이 비어있음
 
 ```json
 {
     "status": 400,
-    "message": "게시글 수정 실패",
+    "message": "NULL 에러",
     "data": null
 }
 ```
@@ -434,8 +467,6 @@ Content-Type :application/json
     "data": null
 }
 ```
-
-
 
 
 
@@ -473,12 +504,22 @@ Authorization: token
 }
 ```
 
-#### 해당 컨텐츠 삭제 실패
+#### 게시글이 존재하지 않음
+
+```json
+{
+    "status": 204,
+    "message": "게시글을 찾을 수 없습니다.",
+    "data": null
+}
+```
+
+#### 컨텐츠 내용이 비어있음
 
 ```json
 {
     "status": 400,
-    "message": "게시글 삭제 실패",
+    "message": "NULL 에러",
     "data": null
 }
 ```
