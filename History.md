@@ -49,7 +49,7 @@ Authorization: token
 | historyIdx  | Int           | Required | 히스토리 index                                               |
 | userIdx     | Int           | Required | 회원 index                                                   |
 | groupIdx    | Int           | Required | 그룹 index                                                   |
-| historyType | String        | Required | 히스토리 타입<br />일정 ADD_SCHEDULE / 게시글 ADD_CONTENT /<br />기념일 ADD_ANNIVERSARY / 댓글 ADD_COMMENT /<br />감정 ADD_EMOTION |
+| historyType | String        | Required | 히스토리 타입<br />일정 추가 ADD_SCHEDULE / <br />기념일 추가 ADD_ANNIVERSARY /<br />게시글 등록 ADD_CONTENT / <br />댓글 등록 ADD_COMMENT /<br />감정 표현 ADD_EMOTION |
 | content     | String        | Required | 알림 내용                                                    |
 | createdAt   | LocalDateTime | Required | 설정 시간                                                    |
 
