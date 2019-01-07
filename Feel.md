@@ -1,7 +1,5 @@
 # Feel
 
-
-
 ## 감정표현 조회 
 
 | 메소드 | 경로                         | 설명                           |
@@ -36,8 +34,8 @@ Authorization: token
         "types": [
             {
                 "feelIdx": 1,
-                "type": 2,
-                "createdDate": "2019-01-05T00:16:04",
+                "feelType": 2,
+                "createdAt": "2019-01-05T00:16:04",
                 "userIdx": 1,
                 "contentIdx": 2
             }
@@ -48,12 +46,34 @@ Authorization: token
 }
 ```
 
-#### 감정표현  조회 실패
+##### Parameters
+
+| 필드          | 타입          | 필수여부 | 설명                                                      |
+| ------------- | ------------- | -------- | --------------------------------------------------------- |
+| feelIdx       | int           | Required | 감정표현 고유 번호                                        |
+| feelType      | int           | Required | 감정표현 타입<br />웃음 0 / 슬픔 1 /<br />놀람 2 / 하트 4 |
+| createdAt     | LocalDateTime | Required | 감정표현 등록일                                           |
+| userIdx       | int           | Required | 회원 고유 번호                                            |
+| contentIdx    | int           | Required | 게시글 고유 번호                                          |
+| firstUserName | String        | Required | 감정표현 남긴 첫번째 회원 이름                            |
+| feelCount     | int           | Required | 감정표현 갯수                                             |
+
+#### 감정표현이 존재하지 않음
+
+```json
+{
+    "status": 204,
+    "message": "감정표현을 찾을 수 없습니다.",
+    "data": null
+}
+```
+
+#### 첫번째 회원 이름을 불러오지 못함
 
 ```json
 {
     "status": 400,
-    "message": "감정표현 조회 실패",
+    "message": "서버 내부 에러",
     "data": null
 }
 ```
@@ -80,12 +100,10 @@ Authorization: token
 
 
 
-
-
 ## 이번 주 감정표현 수 조회 
 
-| 메소드 | 경로                        | 설명           |
-| ------ | --------------------------- | -------------- |
+| 메소드 | 경로              | 설명                     |
+| ------ | ----------------- | ------------------------ |
 | GET    | /feels/count/week | 이번 주 감정표현 수 조회 |
 
 
@@ -112,12 +130,28 @@ Authorization: token
 }
 ```
 
-#### 이번 주 감정표현 수 조회 실패
+##### Parameters
+
+| 필드  | 타입 | 필수여부 | 설명          |
+| ----- | ---- | -------- | ------------- |
+| count | int  | Required | 감정표현 갯수 |
+
+#### 유효하지 않은 회원의 접근
 
 ```json
 {
-    "status": 400,
-    "message": "감정표현 조회 실패",
+    "status": 404,
+    "message": "회원을 찾을 수 없습니다.",
+    "data": null
+}
+```
+
+#### 그룹을 불러오지 못함
+
+```json
+{
+    "status": 404,
+    "message": "그룹을 찾을 수 없습니다.",
     "data": null
 }
 ```
@@ -144,8 +178,6 @@ Authorization: token
 
 
 
-
-
 ## 감정표현 추가/수정
 
 | 메소드 | 경로                         | 설명               |
@@ -166,11 +198,12 @@ Authorization: token
 Authorization: token
 Content-Type :application/json
 ```
+
 ### 요청 바디 
 
 ```json
 {
-	"type" : 1
+	"feelType" : 1
 }
 ```
 
@@ -214,16 +247,6 @@ Content-Type :application/json
 }
 ```
 
-#### 감정표현  추가 실패
-
-```json
-{
-    "status": 400,
-    "message": "감정표현 추가 실패",
-    "data": null
-}
-```
-
 #### DB 에러
 
 ```json
@@ -243,8 +266,6 @@ Content-Type :application/json
     "data": null
 }
 ```
-
-
 
 
 
@@ -282,12 +303,12 @@ Authorization: token
 }
 ```
 
-#### 감정표현 삭제 실패
+#### 존재하지 않는 감정표현
 
 ```json
 {
-    "status": 400,
-    "message": "감정표현 삭제 실패",
+    "status": 204,
+    "message": "감정표현을 찾을 수 없습니다.",
     "data": null
 }
 ```
