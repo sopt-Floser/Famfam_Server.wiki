@@ -1,7 +1,5 @@
 # Group 
 
-
-
 ## 그룹 생성
 
 | 메소드 | 경로    | 설명      |
@@ -30,12 +28,22 @@ Authorization: token
 }
 ```
 
-#### 그룹 생성 실패
+#### 유효하지 않은 회원의 접근
 
 ```json
 {
-    "status": 400,
-    "message": "그룹 생성 실패",
+    "status": 404,
+    "message": "회원을 찾을 수 없습니다.",
+    "data": null
+}
+```
+
+#### 이미 가입된 그룹이 있는 회원의 접근
+
+```json
+{
+    "status": 204,
+    "message": "이미 가입된 그룹이 있습니다.",
     "data": null
 }
 ```
@@ -59,8 +67,6 @@ Authorization: token
     "data": null
 }
 ```
-
-
 
 
 
@@ -107,12 +113,32 @@ Content-Type :application/json
 }
 ```
 
-####  그룹 참여 실패
+#### 유효하지 않은 회원의 접근
 
 ```json
 {
-    "status": 400,
-    "message": "그룹 참여 실패",
+    "status": 404,
+    "message": "회원을 찾을 수 없습니다.",
+    "data": null
+}
+```
+
+#### 이미 가입된 그룹이 있는 회원의 접근
+
+```json
+{
+    "status": 204,
+    "message": "이미 가입된 그룹이 있습니다.",
+    "data": null
+}
+```
+
+#### 유효하지 않은 초대코드
+
+```json
+{
+    "status": 401,
+    "message": "초대코드가 유효하지 않습니다.",
     "data": null
 }
 ```
@@ -136,8 +162,6 @@ Content-Type :application/json
     "data": null
 }
 ```
-
-
 
 
 
@@ -184,12 +208,12 @@ Content-Type : multipart/form-data
 }
 ```
 
-#### 그룹 수정 실패
+#### 존재하지 않는 그룹
 
 ```json
 {
-    "status": 400,
-    "message": "그룹 수정 실패",
+    "status": 404,
+    "message": "그룹을 찾을 수 없습니다.",
     "data": null
 }
 ```
@@ -213,8 +237,6 @@ Content-Type : multipart/form-data
     "data": null
 }
 ```
-
-
 
 
 
@@ -246,12 +268,22 @@ Authorization: token
 }
 ```
 
-#### 그룹 탈퇴 실패
+#### 유효하지 않은 회원의 접근
 
 ```json
 {
-    "status": 400,
-    "message": "그룹 탈퇴 실패",
+    "status": 404,
+    "message": "회원을 찾을 수 없습니다.",
+    "data": null
+}
+```
+
+#### 가입된 그룹이 없는 회원의 접근
+
+```json
+{
+    "status": 204,
+    "message": "참여된 그룹이 없습니다.",
     "data": null
 }
 ```
@@ -275,8 +307,6 @@ Authorization: token
     "data": null
 }
 ```
-
-
 
 
 
@@ -307,18 +337,37 @@ Authorization: token
     "data": {
         "code": "7b06f058fb55",
         "groupIdx": 2,
-        "created": "2019-01-04T17:32:17.598",
-        "expired": "2019-01-04T17:42:17.598"
+        "createdAt": "2019-01-04T17:32:17.598",
+        "expiredAt": "2019-01-04T17:42:17.598"
     }
 }
 ```
 
-#### 그룹 초대 코드 생성 실패
+##### Parameters
+
+| 필드      | 타입          | 필수여부 | 설명               |
+| --------- | ------------- | -------- | ------------------ |
+| code      | String        | Required | 그룹 초대코드      |
+| groupIdx  | int           | Required | 그룹 고유 번호     |
+| createdAt | LocalDateTime | Required | 초대코드 생성 시간 |
+| expiredAt | LocalDateTime | Required | 초대코드 만료 시간 |
+
+#### 유효하지 않은 회원의 접근
 
 ```json
 {
-    "status": 400,
-    "message": "초대코드 생성 실패",
+    "status": 404,
+    "message": "회원을 찾을 수 없습니다.",
+    "data": null
+}
+```
+
+#### 가입된 그룹이 없는 회원의 접근
+
+```json
+{
+    "status": 204,
+    "message": "참여된 그룹이 없습니다.",
     "data": null
 }
 ```
