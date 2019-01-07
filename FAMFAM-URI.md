@@ -96,3 +96,11 @@
 | POST   | /anniversary/{anniversaryType} | 기념일 추가           |
 | PUT    | /anniversary/{anniversaryIdx}  | 기념일 수정           |
 | DELETE | /anniversary                   | 기념일 삭제           |
+
+
+
+## History
+
+| 메소드 | 경로     | 설명               |
+| ------ | -------- | ------------------ |
+| GET    | /history | 알림 히스토리 조회 |
