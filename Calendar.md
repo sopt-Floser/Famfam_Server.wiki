@@ -314,6 +314,16 @@ Authorization: token
 }
 ```
 
+#### 유효하지 않은 회원의 접근
+
+```json
+{
+    "status": 404,
+    "message": "회원을 찾을 수 없습니다.",
+    "data": null
+}
+```
+
 #### DB 에러
 
 ```json
