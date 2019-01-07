@@ -1,18 +1,26 @@
-## Welcome to the Famfam_Server wiki!
+### Welcome to the Famfam_Server wiki!
 
 ***
-
-* [URI](https://github.com/sopt-Floser/Famfam_Server/wiki/URI)
+[URI](https://github.com/sopt-Floser/Famfam_Server/wiki/URI)
 ***
 
-* [Anniversary](https://github.com/sopt-Floser/Famfam_Server/wiki/Anniversary)
-* [Calendar](https://github.com/sopt-Floser/Famfam_Server/wiki/Calendar)
-* [Comment](https://github.com/sopt-Floser/Famfam_Server/wiki/Comment)
-* [Content](https://github.com/sopt-Floser/Famfam_Server/wiki/Content)
-* [Feel](https://github.com/sopt-Floser/Famfam_Server/wiki/Feel)
+회원 관리
 * [Group](https://github.com/sopt-Floser/Famfam_Server/wiki/Group)
-* [History](https://github.com/sopt-Floser/Famfam_Server/wiki/History)
-* [Photo](https://github.com/sopt-Floser/Famfam_Server/wiki/Photo)
 * [User](https://github.com/sopt-Floser/Famfam_Server/wiki/User)
+
+오늘의 하루
+* [Content](https://github.com/sopt-Floser/Famfam_Server/wiki/Content)
+* [Photo](https://github.com/sopt-Floser/Famfam_Server/wiki/Photo)
+* [Comment](https://github.com/sopt-Floser/Famfam_Server/wiki/Comment)
+* [Feel](https://github.com/sopt-Floser/Famfam_Server/wiki/Feel)
+
+공유 캘린더
+* [Calendar](https://github.com/sopt-Floser/Famfam_Server/wiki/Calendar)
+* [Anniversary](https://github.com/sopt-Floser/Famfam_Server/wiki/Anniversary)
+
+알림
+* [History](https://github.com/sopt-Floser/Famfam_Server/wiki/History)
+
+
 
 ***
