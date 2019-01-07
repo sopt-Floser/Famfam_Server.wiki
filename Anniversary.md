@@ -6,6 +6,8 @@
 | ------ | ------------ | --------------------- |
 | GET    | /anniversary | 기념일 전체 목록 조회 |
 
+
+
 ### 요청헤더
 
 ```http
@@ -42,13 +44,15 @@ Authorization: token
 }
 ```
 
+##### Parameters
+
 | 필드            | 타입          | 필수여부 | 설명                                                         |
 | --------------- | ------------- | -------- | ------------------------------------------------------------ |
-| anniversaryIdx  | Int           | Required | 기념일 index                                                 |
+| anniversaryIdx  | Int           | Required | 기념일 고유 번호                                             |
 | content         | String        | Required | 기념일 내용                                                  |
 | date            | LocalDateTime | Required | 기념일 날짜                                                  |
 | anniversaryType | Int           | Required | 기념일 타입<br />기본정보 생일 0 / 추가 생일 1 / <br />결혼기념일 2 / 기타  3 |
-| groupIdx        | Int           | Required | 그룹 index                                                   |
+| groupIdx        | Int           | Required | 그룹 고유 번호                                               |
 
 #### 유효하지 않은 회원
 
@@ -88,9 +92,13 @@ Authorization: token
 | ------ | ------------------------------ | ----------- |
 | POST   | /anniversary/{anniversaryType} | 기념일 추가 |
 
+##### Parameters
+
 | 필드            | 타입 | 필수여부 | 설명                                                  |
 | --------------- | ---- | -------- | ----------------------------------------------------- |
 | anniversaryType | Int  | Required | 기념일 타입<br />추가 생일 1 / 결혼기념일 2 / 기타  3 |
+
+
 
 ### 요청헤더
 
@@ -177,9 +185,13 @@ Authorization: token
 | ------ | ----------------------------- | ----------- |
 | PUT    | /anniversary/{anniversaryIdx} | 기념일 수정 |
 
-| 필드           | 타입 | 필수여부 | 설명         |
-| -------------- | ---- | -------- | ------------ |
-| anniversaryIdx | Int  | Required | 기념일 index |
+##### Parameters
+
+| 필드           | 타입 | 필수여부 | 설명             |
+| -------------- | ---- | -------- | ---------------- |
+| anniversaryIdx | Int  | Required | 기념일 고유 번호 |
+
+
 
 ### 요청헤더
 
@@ -196,11 +208,13 @@ Authorization: token
 }
 ```
 
+##### Parameters
+
 | 필드    | 타입   | 필수여부 | 설명        |
 | ------- | ------ | -------- | ----------- |
 | dateStr | String | Required | 기념일 날짜 |
 
-### 
+
 
 ### 응답 바디 
 
@@ -262,6 +276,8 @@ Authorization: token
 | ------ | ------------ | ----------- |
 | DELETE | /anniversary | 기념일 삭제 |
 
+
+
 ### 요청헤더
 
 ```http
@@ -273,15 +289,17 @@ Authorization: token
 
 ```json
 {
-    "anniversaryIdx": [8, 12, 15]
+	"anniversaryIdx": [8, 12, 15]
 }
 ```
 
-| 필드           | 타입  | 필수여부 | 설명              |
-| -------------- | ----- | -------- | ----------------- |
-| anniversaryIdx | Int[] | Required | 기념일 index 배열 |
+##### Parameters
 
-### 
+| 필드           | 타입  | 필수여부 | 설명                  |
+| -------------- | ----- | -------- | --------------------- |
+| anniversaryIdx | Int[] | Required | 기념일 고유 번호 배열 |
+
+
 
 ### 응답 바디 
 
