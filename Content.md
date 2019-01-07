@@ -96,6 +96,7 @@ Authorization: token
 | content      | String        | Required | 게시글 내용        |
 | commentCount | int           | Required | 댓글 갯수          |
 | groupIdx     | int           | Required | 그룹 고유 번호     |
+| totalPage    | int           | Required | 전체 페이지 수     |
 
 #### 게시글이 존재하지 않음
 
