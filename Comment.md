@@ -1,7 +1,5 @@
 # Comment
 
-
-
 ## 댓글 조회
 
 | 메소드 | 경로                            | 설명                       |
@@ -36,14 +34,14 @@ Authorization: token
         {
             "commentIdx": 1,
             "content": "댓글내용1",
-            "createdDate": "2019-01-04T22:44:27",
+            "createdAt": "2019-01-04T22:44:27",
             "contentIdx": 2,
             "userIdx": 1
         },
         {
             "commentIdx": 2,
             "content": "댓글내용2",
-            "createdDate": "2019-01-04T22:45:53",
+            "createdAt": "2019-01-04T22:45:53",
             "contentIdx": 2,
             "userIdx": 1
         }
@@ -51,12 +49,22 @@ Authorization: token
 }
 ```
 
-#### 모든 댓글 조회 실패
+##### Parameters
+
+| 필드        | 타입          | 필수여부 | 설명             |
+| ----------- | ------------- | -------- | ---------------- |
+| commentIdx  | int           | Required | 댓글 고유 번호   |
+| content     | String        | Required | 댓글 내용        |
+| createdDate | LocalDateTime | Required | 댓글 입력 시간   |
+| contentIdx  | int           | Required | 게시글 고유 번호 |
+| userIdx     | int           | Required | 회원 고유 번호   |
+
+#### 댓글이 존재하지 않음
 
 ```json
 {
-    "status": 400,
-    "message": "댓글 조회 실패",
+    "status": 204,
+    "message": "댓글을 찾을 수 없습니다.",
     "data": null
 }
 ```
@@ -80,8 +88,6 @@ Authorization: token
     "data": null
 }
 ```
-
-
 
 
 
@@ -115,12 +121,12 @@ Authorization: token
 }
 ```
 
-#### 이번주  댓글 수 조회 실패
+#### 유효하지 않은 회원의 접근
 
 ```json
 {
-    "status": 400,
-    "message": "댓글 조회 실패",
+    "status": 404,
+    "message": "회원을 찾을 수 없습니다.",
     "data": null
 }
 ```
@@ -144,8 +150,6 @@ Authorization: token
     "data": null
 }
 ```
-
-
 
 
 
@@ -180,9 +184,9 @@ Content-Type :application/json
 
 ##### Parameters
 
-| 필드    | 타입   | 필수여부 | 설명 |
-| ------- | ------ | -------- | ---- |
-| content | String | Required | 내용 |
+| 필드    | 타입   | 필수여부 | 설명      |
+| ------- | ------ | -------- | --------- |
+| content | String | Required | 댓글 내용 |
 
 
 
@@ -198,12 +202,12 @@ Content-Type :application/json
 }
 ```
 
-#### 댓글 등록 실패
+#### 존재하지 않는 게시글
 
 ```json
 {
-    "status": 400,
-    "message": "댓글 등록 실패",
+    "status": 404,
+    "message": "게시글을 찾을 수 없습니다.",
     "data": null
 }
 ```
@@ -227,8 +231,6 @@ Content-Type :application/json
     "data": null
 }
 ```
-
-
 
 
 
@@ -263,9 +265,9 @@ Content-Type :application/json
 
 ##### Parameters
 
-| 필드    | 타입   | 필수여부 | 설명            |
-| ------- | ------ | -------- | --------------- |
-| content | String | Required | 수정 내용(전문) |
+| 필드    | 타입   | 필수여부 | 설명                 |
+| ------- | ------ | -------- | -------------------- |
+| content | String | Required | 댓글 수정 내용(전문) |
 
 
 
@@ -281,12 +283,12 @@ Content-Type :application/json
 }
 ```
 
-#### 댓글 수정 실패
+#### 존재하지 않는 댓글
 
 ```json
 {
-    "status": 400,
-    "message": "댓글 수정 실패",
+    "status": 404,
+    "message": "댓글을 찾을 수 없습니다.",
     "data": null
 }
 ```
@@ -310,8 +312,6 @@ Content-Type :application/json
     "data": null
 }
 ```
-
-
 
 
 
@@ -349,12 +349,12 @@ Authorization: token
 }
 ```
 
-#### 댓글 삭제  실패
+#### 존재하지 않는 댓글
 
 ```json
 {
-    "status": 400,
-    "message": "댓글 삭제 실패",
+    "status": 404,
+    "message": "댓글을 찾을 수 없습니다.",
     "data": null
 }
 ```
