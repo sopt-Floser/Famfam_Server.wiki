@@ -763,11 +763,11 @@ Content-Type : application/json
 
 
 
-## 비밀번호 수정
+## 비밀번호 수정 (로그인 O)
 
-| 메소드 | 경로            | 설명          |
-| ------ | --------------- | ------------- |
-| PUT    | /users/password | 비밀번호 수정 |
+| 메소드 | 경로            | 설명                     |
+| ------ | --------------- | ------------------------ |
+| PUT    | /users/password | 비밀번호 수정 (로그인 O) |
 
 
 
@@ -797,6 +797,238 @@ Authorization: token
 ### 응답 바디
 
 #### 비밀번호 수정 성공
+
+```json
+{
+    "status": 200,
+    "message": "비밀번호 수정 성공",
+    "data": null
+}
+```
+
+#### 유효하지 않은 회원의 접근
+
+```json
+{
+    "status": 404,
+    "message": "회원을 찾을 수 없습니다.",
+    "data": null
+}
+```
+
+#### DB에러
+
+```json
+{
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
+}
+```
+
+#### INTERNAL SERVER ERROR
+
+```json
+{
+    "status": 500,
+    "message": "서버 내부 에러",
+    "data": null
+}
+```
+
+
+
+## 아이디 찾기
+
+| 메소드 | 경로      | 설명        |
+| ------ | --------- | ----------- |
+| GET    | /users/id | 아이디 찾기 |
+
+
+
+### 요청헤더
+
+```http
+Content-Type : application/json
+```
+
+### 요청 바디 
+
+```json
+{
+    "number": "01012345678",
+    "birthday": "1995-01-01T00:00"
+} 
+```
+
+##### Parameters
+
+| 필드     | 타입   | 필수여부 | 설명     |
+| -------- | ------ | -------- | -------- |
+| number   | String | Required | 전화번호 |
+| birthday | String | Required | 생일     |
+
+
+
+### 응답 바디
+
+#### 아이디 찾기 성공
+
+```json
+{
+    "status": 200,
+    "message": "회원 정보 조회 성공",
+    "data": "tnwjddl"  //userId
+}
+```
+
+#### 아이디 찾기 실패
+
+```json
+{
+    "status": 404,
+    "message": "회원을 찾을 수 없습니다.",
+    "data": null
+}
+```
+
+#### DB에러
+
+```json
+{
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
+}
+```
+
+#### INTERNAL SERVER ERROR
+
+```json
+{
+    "status": 500,
+    "message": "서버 내부 에러",
+    "data": null
+}
+```
+
+
+
+## 비밀번호 찾기
+
+| 메소드 | 경로            | 설명          |
+| ------ | --------------- | ------------- |
+| GET    | /users/password | 비밀번호 찾기 |
+
+
+
+### 요청헤더
+
+```http
+Content-Type : application/json
+```
+
+### 요청 바디 
+
+```json
+{
+    "userId": "tnwjddl",
+    "number": "01012345678"
+} 
+```
+
+##### Parameters
+
+| 필드   | 타입   | 필수여부 | 설명        |
+| ------ | ------ | -------- | ----------- |
+| userId | String | Required | 회원 아이디 |
+| number | String | Required | 전화번호    |
+
+
+
+### 응답 바디
+
+#### 비밀번호 찾기 성공
+
+```json
+{
+    "status": 200,
+    "message": "회원 정보 조회 성공",
+    "data": 3  //userIdx
+}
+```
+
+#### 비밀번호 찾기 실패
+
+```json
+{
+    "status": 404,
+    "message": "회원을 찾을 수 없습니다.",
+    "data": null
+}
+```
+
+#### DB에러
+
+```json
+{
+    "status": 600,
+    "message": "데이터베이스 에러",
+    "data": null
+}
+```
+
+#### INTERNAL SERVER ERROR
+
+```json
+{
+    "status": 500,
+    "message": "서버 내부 에러",
+    "data": null
+}
+```
+
+
+
+## 비밀번호 수정 (로그인 X)
+
+| 메소드 | 경로                      | 설명                     |
+| ------ | ------------------------- | ------------------------ |
+| PUT    | /users/password/{userIdx} | 비밀번호 수정 (로그인 X) |
+
+##### Parameters
+
+| 필드    | 타입 | 필수여부 | 설명           |
+| ------- | ---- | -------- | -------------- |
+| userIdx | Int  | Required | 회원 고유 번호 |
+
+
+
+### 요청헤더
+
+```http
+Content-Type : application/json
+```
+
+### 요청 바디 
+
+```json
+{
+    "userPw": "123"
+} 
+```
+
+##### Parameters
+
+| 필드   | 타입   | 필수여부 | 설명          |
+| ------ | ------ | -------- | ------------- |
+| userPw | String | Required | 수정 비밀번호 |
+
+
+
+### 응답 바디
+
+#### 비밀번호 찾기 성공
 
 ```json
 {
