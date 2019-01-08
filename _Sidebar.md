@@ -21,6 +21,8 @@
 [Anniversary](https://github.com/sopt-Floser/Famfam_Server/wiki/Anniversary)
 
 [History](https://github.com/sopt-Floser/Famfam_Server/wiki/History)
+
+[Mission](https://github.com/sopt-Floser/Famfam_Server/wiki/Mission)
 ***
 
 
