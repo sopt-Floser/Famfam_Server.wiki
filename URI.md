@@ -4,21 +4,21 @@
 
 ## User
 
-| 메소드 | 경로                | 설명                     |
-| ------ | ------------------- | ------------------------ |
-| GET    | /users              | 회원 정보 조회           |
-| GET    | /users/groups       | 그룹 회원 정보 조회      |
-| POST   | /users              | 회원가입                 |
-| POST   | /logout             | 로그아웃 *               |
-| PUT    | /users              | 회원 정보 수정           |
-| PUT    | /users/photo        | 회원 사진 정보 수정      |
-| POST   | /users/id           | 아이디 중복 체크         |
-| POST   | /users/password     | 비밀번호 확인            |
-| PUT    | /users/password     | 비밀번호 수정 (로그인 O) |
-| GET    | /users/id           | 아이디 찾기              |
-| GET    | /users/password     | 비밀번호 찾기            |
-| POST   | /users/passwordEdit | 비밀번호 수정 (로그인 X) |
-| DELETE | /users              | 회원 삭제                |
+| 메소드 | 경로                      | 설명                     |
+| ------ | ------------------------- | ------------------------ |
+| GET    | /users                    | 회원 정보 조회           |
+| GET    | /users/groups             | 그룹 회원 정보 조회      |
+| POST   | /users                    | 회원가입                 |
+| POST   | /logout                   | 로그아웃 *               |
+| PUT    | /users                    | 회원 정보 수정           |
+| PUT    | /users/photo              | 회원 사진 정보 수정      |
+| POST   | /users/id                 | 아이디 중복 체크         |
+| POST   | /users/password           | 비밀번호 확인            |
+| PUT    | /users/password           | 비밀번호 수정 (로그인 O) |
+| GET    | /users/id                 | 아이디 찾기              |
+| GET    | /users/password           | 비밀번호 찾기            |
+| PUT    | /users/password/{userIdx} | 비밀번호 수정 (로그인 X) |
+| DELETE | /users                    | 회원 삭제                |
 
 
 
