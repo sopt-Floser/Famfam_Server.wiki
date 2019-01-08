@@ -34,6 +34,7 @@ Authorization: token
     "data": {
         "contents": [
             {
+                "userName": "지은",
                 "photos": [
                     {
                         "photoIdx": 2,
@@ -60,6 +61,7 @@ Authorization: token
                 }
             },
             {
+                "userName": "지은",
                 "photos": [
                     {
                         "photoIdx": 1,
@@ -89,7 +91,7 @@ Authorization: token
 | 필드         | 타입          | 필수여부 | 설명               |
 | ------------ | ------------- | -------- | ------------------ |
 | photoIdx     | int           | Required | 사진 고유 번호     |
-| photoName    | String        | Required | 사진 주소 이름     |
+| photoName    | String        | Required | 사진 URL           |
 | createdAt    | LocalDateTime | Required | 게시글/사진 등록일 |
 | contentIdx   | int           | Required | 게시글 고유 번호   |
 | userIdx      | int           | Required | 회원 고유 번호     |
@@ -171,6 +173,7 @@ Authorization: token
     "status": 200,
     "message": "게시글 조회 성공",
     "data": {
+        "userName": "지은",
         "photos": [
             {
                 "photoIdx": 2,
