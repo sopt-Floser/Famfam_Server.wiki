@@ -4,13 +4,16 @@
 
 ## User
 
-| 메소드 | 경로    | 설명           |
-| ------ | ------- | -------------- |
-| GET    | /users  | 회원 정보 조회 |
-| POST   | /users  | 회원가입       |
-| POST   | /logout | 로그아웃 *     |
-| PUT    | /users  | 회원 정보 수정 |
-| DELETE | /users  | 회원 삭제      |
+| 메소드 | 경로          | 설명                        |
+| ------ | ------------- | --------------------------- |
+| GET    | /users        | 회원 정보 조회              |
+| GET    | /users/groups | 그룹에 참여중인 회원들 조회 |
+| POST   | /users        | 회원가입                    |
+| POST   | /logout       | 로그아웃 *                  |
+| PUT    | /users        | 회원 정보 수정              |
+| PUT    | /users/photo  | 회원 사진 정보 수정         |
+| POST   | /users/id     | 아이디 중복 체크            |
+| DELETE | /users        | 회원 삭제                   |
 
 
 
