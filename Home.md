@@ -21,6 +21,8 @@
 알림
 * [History](https://github.com/sopt-Floser/Famfam_Server/wiki/History)
 
+미션
+* [Mission](https://github.com/sopt-Floser/Famfam_Server/wiki/Mission)
 
 
 ***
