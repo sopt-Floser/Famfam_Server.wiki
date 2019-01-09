@@ -842,7 +842,7 @@ Authorization: token
 
 | 메소드 | 경로      | 설명        |
 | ------ | --------- | ----------- |
-| GET    | /users/id | 아이디 찾기 |
+| POST    | /users/id/forget | 아이디 찾기 |
 
 
 
