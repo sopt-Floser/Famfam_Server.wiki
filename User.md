@@ -918,7 +918,7 @@ Content-Type : application/json
 
 | 메소드 | 경로            | 설명          |
 | ------ | --------------- | ------------- |
-| GET    | /users/password | 비밀번호 찾기 |
+| POST    | /users/password/forget | 비밀번호 찾기 |
 
 
 
@@ -1028,7 +1028,7 @@ Content-Type : application/json
 
 ### 응답 바디
 
-#### 비밀번호 찾기 성공
+#### 비밀번호 수정 성공
 
 ```json
 {
