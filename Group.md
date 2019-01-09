@@ -24,7 +24,10 @@ Authorization: token
 {
     "status": 201,
     "message": "그룹 생성 성공",
-    "data": null
+    "data": {
+        "groupIdx": 6,
+        "groupId": "d59a8bbd01fb4410ad8b12f37a3e91ab"
+    }
 }
 ```
 
@@ -109,7 +112,10 @@ Content-Type :application/json
 {
     "status": 200,
     "message": "그룹 참여 성공",
-    "data": null
+    "data": {
+        "groupIdx": 6,
+        "groupId": "d59a8bbd01fb4410ad8b12f37a3e91ab"
+    }
 }
 ```
 
