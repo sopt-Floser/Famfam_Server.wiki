@@ -1,5 +1,5 @@
 ***
-[Intro](https://github.com/sopt-Floser/Famfam_Server/wiki)
+[HOME](https://github.com/sopt-Floser/Famfam_Server/wiki)
 ***
 [URI](https://github.com/sopt-Floser/Famfam_Server/wiki/URI)
 ***
