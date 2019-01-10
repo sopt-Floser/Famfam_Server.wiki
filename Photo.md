@@ -4,7 +4,7 @@
 
 | 메소드 | 경로                                                     | 설명        |
 | ------ | -------------------------------------------------------- | ----------- |
-| GET    | photos?userIdx={userIdx}&page={page_no}&size={page_size} | 사진첩 조회 |
+| GET    | /photos?userIdx={userIdx}&page={page_no}&size={page_size} | 사진첩 조회 |
 
 ##### Parameters
 
