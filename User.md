@@ -233,12 +233,22 @@ Content-Type : application/json
 
 ```
 
-#### 로그인 실패
+#### 아이디/비밀번호 불일치
+
+```json
+{
+    "status": 401,
+    "message": "로그인 실패",
+    "data":null
+}
+```
+
+#### 요청바디 에러
 
 ```json
 {
     "status": 400,
-    "message": "로그인 실패",
+    "message": "NULL 에러",
     "data":null
 }
 ```
@@ -306,12 +316,22 @@ Authorization: token
 }
 ```
 
-#### 로그인 실패
+#### 인증 실패
 
 ```json
 {
-    "status": 400,
-    "message": "로그인 실패",
+    "status": 401,
+    "message": "인증 실패",
+    "data":null
+}
+```
+
+#### 유효하지 않은 회원의 접근
+
+```json
+{
+    "status": 404,
+    "message": "회원을 찾을 수 없습니다.",
     "data":null
 }
 ```
@@ -1125,56 +1145,6 @@ Authorization: token
 {
     "status": 600,
     "message": "데이터베이스 에러",
-    "data": null
-}
-```
-
-#### INTERNAL SERVER ERROR
-
-```json
-{
-    "status": 500,
-    "message": "서버 내부 에러",
-    "data": null
-}
-```
-
-
-
-## 로그 아웃(미구현)
-
-| 메소드 | 경로    | 설명     |
-| ------ | ------- | -------- |
-| POST   | /logout | 로그아웃 |
-
-
-
-### 요청헤더
-
-```http
-Authorization: token
-```
-
-
-
-### 응답 바디
-
-#### 로그아웃 성공
-
-```json
-{
-    "status": 200,
-    "message": "로그아웃 성공",
-    "data": null
-}
-```
-
-#### 인증 실패
-
-```json
-{
-    "status": 401,
-    "message": "인증 실패",
     "data": null
 }
 ```
