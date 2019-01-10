@@ -25,14 +25,13 @@ Authorization: token
     "status": 200,
     "message": "미션 조회 성공",
     "data": {
-        "mission": [
-            {
-            }
-        ],
-        "targetUser": [
-            {
-            }
-        ]
+        "mission": {
+            "missionIdx": 3,
+            "missionType": 2,
+            "suffixType": 1,
+            "content": "간단한 요리해주기"
+        },
+        "target": "김팸팸"
     }
 }
 ```
