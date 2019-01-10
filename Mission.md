@@ -36,6 +36,16 @@ Authorization: token
 }
 ```
 
+#### Default 미션
+
+```json
+{
+    "status": 204,
+    "message": "구성원을 초대해보세요!",
+    "data": null
+}
+```
+
 #### 유효하지 않은 회원의 접근
 
 ```json
