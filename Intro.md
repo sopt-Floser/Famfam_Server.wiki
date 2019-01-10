@@ -1,4 +1,4 @@
-FAMFAM Service
+# FAMFAM Service
 
 ***
 [URI](https://github.com/sopt-Floser/Famfam_Server/wiki/URI)
