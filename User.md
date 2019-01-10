@@ -25,6 +25,7 @@ Content-Type : application/json
     "userPw": "rnrn45",
     "userPhone": "01012345678",
     "birthday": "1995-01-01T00:00",
+    "fcmToken": "tttttooookkkkkkeeeeeennnnnn",
     "sexType": 0
 }       
 ```
