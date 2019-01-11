@@ -34,49 +34,44 @@ Authorization: token
     "data": {
         "contents": [
             {
-                "userName": "지은",
+                "userName": "재휘",
                 "photos": [
                     {
-                        "photoIdx": 2,
-                        "photoName": "https://s3.ap-northeast-2.amazonaws.com/testfamfam/origin/5974051899414560b85638dc6c0abb7c.png",
-                        "createdAt": "2019-01-04T21:53:29",
-                        "contentIdx": 2,
-                        "userIdx": 1
-                    },
-                    {
                         "photoIdx": 3,
-                        "photoName": "https://s3.ap-northeast-2.amazonaws.com/testfamfam/origin/8964521dcfb94e1caa6b5b8c85a455d7.png",
-                        "createdAt": "2019-01-04T21:53:30",
-                        "contentIdx": 2,
-                        "userIdx": 1
+                        "photoName": "https://s3.ap-northeast-2.amazonaws.com/origin/dab5be0c74e44d689413435d6312f62e.jpg",
+                        "createdAt": "2019-01-11T18:44:11",
+                        "contentIdx": 3,
+                        "userIdx": 12
                     }
                 ],
+                "userProfile": null,
                 "content": {
-                    "contentIdx": 2,
-                    "content": "내용2",
-                    "createdAt": "2019-01-04T21:53:29",
-                    "commentCount": 0,
-                    "userIdx": 1,
+                    "contentIdx": 3,
+                    "content": "맛있는 저녁",
+                    "createdAt": "2019-01-11T18:44:11",
+                    "commentCount": 2,
+                    "userIdx": 12,
                     "groupIdx": 2
                 }
             },
             {
-                "userName": "지은",
+                "userName": "김민서억",
                 "photos": [
                     {
-                        "photoIdx": 1,
-                        "photoName": "https://s3.ap-northeast-2.amazonaws.com/testfamfam/origin/5b97761273b043d8a26027c59d64fe59.png",
-                        "createdAt": "2019-01-04T17:48:45",
-                        "contentIdx": 1,
-                        "userIdx": 1
+                        "photoIdx": 2,
+                        "photoName": "https://s3.ap-northeast-2.amazonaws.com/origin/17d20b53b23b42a3b1d3885717595dbf.jpg",
+                        "createdAt": "2019-01-11T08:19:44",
+                        "contentIdx": 2,
+                        "userIdx": 2
                     }
                 ],
+                "userProfile": "https://s3.ap-northeast-2.amazonaws.com/resized/origin/747a62256e144335ad5bf33a38e7a3df.jpg",
                 "content": {
-                    "contentIdx": 1,
-                    "content": "내용1",
-                    "createdAt": "2019-01-04T17:48:45",
-                    "commentCount": 0,
-                    "userIdx": 1,
+                    "contentIdx": 2,
+                    "content": "ㅎㅎㅎㅎ",
+                    "createdAt": "2019-01-11T08:19:44",
+                    "commentCount": 10,
+                    "userIdx": 2,
                     "groupIdx": 2
                 }
             }
@@ -173,29 +168,23 @@ Authorization: token
     "status": 200,
     "message": "게시글 조회 성공",
     "data": {
-        "userName": "지은",
+        "userName": "김민서억",
         "photos": [
             {
                 "photoIdx": 2,
-                "photoName": "https://s3.ap-northeast-2.amazonaws.com/testfamfam/origin/5974051899414560b85638dc6c0abb7c.png",
-                "createdAt": "2019-01-04T21:53:29",
+                "photoName": "https://s3.ap-northeast-2.amazonaws.com/origin/17d20b53b23b42a3b1d3885717595dbf.jpg",
+                "createdAt": "2019-01-11T08:19:44",
                 "contentIdx": 2,
-                "userIdx": 1
-            },
-            {
-                "photoIdx": 3,
-                "photoName": "https://s3.ap-northeast-2.amazonaws.com/testfamfam/origin/8964521dcfb94e1caa6b5b8c85a455d7.png",
-                "createdAt": "2019-01-04T21:53:30",
-                "contentIdx": 2,
-                "userIdx": 1
+                "userIdx": 2
             }
         ],
+        "userProfile": "https://s3.ap-northeast-2.amazonaws.com/resized/origin/747a62256e144335ad5bf33a38e7a3df.jpg",
         "content": {
             "contentIdx": 2,
-            "content": "내용2",
-            "createdAt": "2019-01-04T21:53:29",
-            "commentCount": 0,
-            "userIdx": 1,
+            "content": "ㅎㅎㅎㅎ",
+            "createdAt": "2019-01-11T08:19:44",
+            "commentCount": 10,
+            "userIdx": 2,
             "groupIdx": 2
         }
     }
