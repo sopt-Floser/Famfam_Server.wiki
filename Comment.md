@@ -89,6 +89,8 @@ Authorization: token
 | createdDate | LocalDateTime | Required | 댓글 입력 시간   |
 | contentIdx  | int           | Required | 게시글 고유 번호 |
 | userIdx     | int           | Required | 회원 고유 번호   |
+| userName    | String        | Required | 회원 닉네임      |
+| userProfile | String        | Required | 회원 프로필URL   |
 
 #### 댓글이 존재하지 않음
 
