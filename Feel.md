@@ -211,7 +211,7 @@ Content-Type :application/json
 
 | 필드 | 타입 | 필수여부 | 설명          |
 | ---- | ---- | -------- | ------------- |
-| type | int  | Required | 감정표현 타입<br />웃음 0 / 슬픔 1 /<br />놀람 2 / 하트 3  |
+| feelType | int  | Required | 감정표현 타입<br />웃음 0 / 슬픔 1 /<br />놀람 2 / 하트 3  |
 
 
 
