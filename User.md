@@ -459,7 +459,7 @@ Authorization: token
                 "userIdx": 1,
                 "userId": "1",
                 "userName": "1",
-                "userPhone": "010-2222-2222",
+                "userPhone": "01022222222",
                 "birthday": "2018-12-20T00:00:00",
                 "sexType": 2,
                 "statusMessage": "상태메세지를 등록하세요.",
@@ -471,7 +471,7 @@ Authorization: token
                 "userIdx": 2,
                 "userId": "10",
                 "userName": "10",
-                "userPhone": "010-2222-2222",
+                "userPhone": "01033333333",
                 "birthday": "2018-12-20T00:00:00",
                 "sexType": 1,
                 "statusMessage": "상태메세지를 등록하세요.",
@@ -899,7 +899,9 @@ Content-Type : application/json
 {
     "status": 200,
     "message": "회원 정보 조회 성공",
-    "data": "tnwjddl"  //userId
+    "data": {
+        "userId": "tnwjddl"
+    }
 }
 ```
 
@@ -975,7 +977,9 @@ Content-Type : application/json
 {
     "status": 200,
     "message": "회원 정보 조회 성공",
-    "data": 3  //userIdx
+    "data": {
+        "userIdx": 3
+    }
 }
 ```
 
