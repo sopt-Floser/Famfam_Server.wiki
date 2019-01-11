@@ -31,6 +31,13 @@ Authorization: token
 }
 ```
 
+##### Parameters
+
+| 필드     | 타입   | 필수여부 | 설명           |
+| -------- | ------ | -------- | -------------- |
+| groupIdx | Int    | Required | 그룹 고유 번호 |
+| groupId  | String | Required | 그룹 아이디    |
+
 #### 유효하지 않은 회원의 접근
 
 ```json
@@ -118,6 +125,13 @@ Content-Type :application/json
     }
 }
 ```
+
+##### Parameters
+
+| 필드     | 타입   | 필수여부 | 설명           |
+| -------- | ------ | -------- | -------------- |
+| groupIdx | Int    | Required | 그룹 고유 번호 |
+| groupId  | String | Required | 그룹 아이디    |
 
 #### 유효하지 않은 회원의 접근
 
