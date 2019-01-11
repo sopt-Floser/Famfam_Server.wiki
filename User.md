@@ -539,7 +539,7 @@ Authorization: token
 
 ```http
 Authorization: token
-Content-type: multipart/form
+Content-Type : application/json
 ```
 
 ### 요청 바디 
