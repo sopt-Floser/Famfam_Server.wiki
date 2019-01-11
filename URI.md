@@ -32,34 +32,34 @@
 
 ## Group
 
-| 메소드 | 경로                 | 설명            |
-| ------ | ------------------- | --------------- |
-| GET    | /groups             | 그룹 조회        |
-| GET    | /groups/invitation  | 그룹 초대장 조회 |
-| POST   | /groups             | 그룹 생성       |
-| POST   | /groups/join        | 그룹 참여       |
-| PUT    | /groups             | 그룹 수정       |
-| DELTE  | /gorups/withdraw    | 그룹 탈퇴       |
+| 메소드 | 경로               | 설명             |
+| ------ | ------------------ | ---------------- |
+| GET    | /groups            | 그룹 조회        |
+| GET    | /groups/invitation | 그룹 초대장 조회 |
+| POST   | /groups            | 그룹 생성        |
+| POST   | /groups/join       | 그룹 참여        |
+| PUT    | /groups            | 그룹 수정        |
+| DELETE | /gorups/withdraw   | 그룹 탈퇴        |
 
 
 
 ## Content
 
-| 메소드 | 경로                                      | 설명                   |
-| ------ | ----------------------------------------- | ---------------------- |
-| GET    | /contents?page={page_no}&size={page_size} | 모든 컨텐츠 조회       |
-| GET    | /contents/{contentIdx}                    | 해당 컨텐츠 조회       |
-| GET    | /contents/count/week                      | 주간 컨텐츠 수 조회    |
-| POST   | /contents                                 | 해당 컨텐츠 작성       |
-| PUT    | /contents/{contentIdx}                    | 해당 컨텐츠 수정       |
-| DELTE  | /contents/{contentIdx}                    | 해당 컨텐츠 삭제       |
+| 메소드 | 경로                                      | 설명                |
+| ------ | ----------------------------------------- | ------------------- |
+| GET    | /contents?page={page_no}&size={page_size} | 모든 컨텐츠 조회    |
+| GET    | /contents/{contentIdx}                    | 해당 컨텐츠 조회    |
+| GET    | /contents/count/week                      | 주간 컨텐츠 수 조회 |
+| POST   | /contents                                 | 해당 컨텐츠 작성    |
+| PUT    | /contents/{contentIdx}                    | 해당 컨텐츠 수정    |
+| DELTE  | /contents/{contentIdx}                    | 해당 컨텐츠 삭제    |
 
 
 
 ## Comment
 
 | 메소드 | 경로                            | 설명              |
-| ------ | ------------------------------- | ---------------- |
+| ------ | ------------------------------- | ----------------- |
 | GET    | /comments/contents/{contentIdx} | 모든 댓글조회     |
 | GET    | /comments/count/week            | 주간 댓글 수 조회 |
 | POST   | /comments/contents/{contentIdx} | 댓글 등록         |
@@ -78,12 +78,12 @@
 
 ## Feel
 
-| 메소드 | 경로                             | 설명                 |
-| ------ | ------------------------------- | -------------------- |
-| GET    | /feels/contents/{contentIdx}    | 감정표현 조회         |
-| GET    | /feels/count/week               | 주간 감정표현 수 조회 |
-| POST   | /feels/contents/{contentIdx}    | 감정표현 추가        |
-| DELETE | /feels/{feelIdx}                | 감정표현 삭제        |
+| 메소드 | 경로                         | 설명                  |
+| ------ | ---------------------------- | --------------------- |
+| GET    | /feels/contents/{contentIdx} | 감정표현 조회         |
+| GET    | /feels/count/week            | 주간 감정표현 수 조회 |
+| POST   | /feels/contents/{contentIdx} | 감정표현 추가         |
+| DELETE | /contents/{contentIdx}       | 감정표현 삭제         |
 
 
 
@@ -124,4 +124,3 @@
 | 메소드 | 경로     | 설명      |
 | ------ | -------- | --------- |
 | GET    | /mission | 미션 조회 |
-
