@@ -9,14 +9,13 @@
 | GET    | /users                    | 회원 정보 조회           |
 | GET    | /users/groups             | 그룹 회원 정보 조회      |
 | POST   | /users                    | 회원가입                 |
-| POST   | /logout                   | 로그아웃 *               |
 | PUT    | /users                    | 회원 정보 수정           |
 | PUT    | /users/photo              | 회원 사진 정보 수정      |
 | POST   | /users/id                 | 아이디 중복 체크         |
 | POST   | /users/password           | 비밀번호 확인            |
 | PUT    | /users/password           | 비밀번호 수정 (로그인 O) |
-| GET    | /users/id                 | 아이디 찾기              |
-| GET    | /users/password           | 비밀번호 찾기            |
+| POST   | /users/id/forget          | 아이디 찾기              |
+| POST   | /users/password/forget    | 비밀번호 찾기            |
 | PUT    | /users/password/{userIdx} | 비밀번호 수정 (로그인 X) |
 | DELETE | /users                    | 회원 삭제                |
 
@@ -33,12 +32,14 @@
 
 ## Group
 
-| 메소드 | 경로         | 설명      |
-| ------ | ------------ | --------- |
-| POST   | /groups      | 그룹 생성 |
-| POST   | /groups/join | 그룹 참여 |
-| PUT    | /groups      | 그룹 수정 |
-| DELTE  | /gorups      | 그룹 삭제 |
+| 메소드 | 경로                 | 설명            |
+| ------ | ------------------- | --------------- |
+| GET    | /groups             | 그룹 조회        |
+| GET    | /groups/invitation  | 그룹 초대장 조회 |
+| POST   | /groups             | 그룹 생성       |
+| POST   | /groups/join        | 그룹 참여       |
+| PUT    | /groups             | 그룹 수정       |
+| DELTE  | /gorups/withdraw    | 그룹 탈퇴       |
 
 
 
@@ -48,7 +49,7 @@
 | ------ | ----------------------------------------- | ---------------------- |
 | GET    | /contents?page={page_no}&size={page_size} | 모든 컨텐츠 조회       |
 | GET    | /contents/{contentIdx}                    | 해당 컨텐츠 조회       |
-| GET    | /contents/photos/{photoIdx}               | 사진첩에서 게시글 조회 |
+| GET    | /contents/count/week                      | 주간 컨텐츠 수 조회    |
 | POST   | /contents                                 | 해당 컨텐츠 작성       |
 | PUT    | /contents/{contentIdx}                    | 해당 컨텐츠 수정       |
 | DELTE  | /contents/{contentIdx}                    | 해당 컨텐츠 삭제       |
@@ -57,12 +58,13 @@
 
 ## Comment
 
-| 메소드 | 경로                            | 설명          |
-| ------ | ------------------------------- | ------------- |
-| GET    | /comments/contents/{contentIdx} | 모든 댓글조회 |
-| POST   | /comments/contents/{contentIdx} | 댓글 등록     |
-| PUT    | /comments/{commentIdx}          | 댓글 수정     |
-| DELTE  | /comments/{commentIdx}          | 댓글 삭제     |
+| 메소드 | 경로                            | 설명              |
+| ------ | ------------------------------- | ---------------- |
+| GET    | /comments/contents/{contentIdx} | 모든 댓글조회     |
+| GET    | /comments/count/week            | 주간 댓글 수 조회 |
+| POST   | /comments/contents/{contentIdx} | 댓글 등록         |
+| PUT    | /comments/{commentIdx}          | 댓글 수정         |
+| DELTE  | /comments/{commentIdx}          | 댓글 삭제         |
 
 
 
@@ -76,11 +78,12 @@
 
 ## Feel
 
-| 메소드 | 경로                               | 설명          |
-| ------ | ---------------------------------- | ------------- |
-| GET    | /feel/contents/{contentIdx}        | 감정표현 조회 |
-| POST   | /feel/{type}/contents/{contentIdx} | 감정표현 추가 |
-| DELETE | /feel/{feelIdx}                    | 감정표현 삭제 |
+| 메소드 | 경로                             | 설명                 |
+| ------ | ------------------------------- | -------------------- |
+| GET    | /feels/contents/{contentIdx}    | 감정표현 조회         |
+| GET    | /feels/count/week               | 주간 감정표현 수 조회 |
+| POST   | /feels/contents/{contentIdx}    | 감정표현 추가        |
+| DELETE | /feels/{feelIdx}                | 감정표현 삭제        |
 
 
 
