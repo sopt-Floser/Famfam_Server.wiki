@@ -350,6 +350,8 @@ Authorization: token
 
 #### 그룹 초대 코드 조회 성공
 
+- 초대 코드 만료시간은 10분
+
 ```json
 {
     "status": 200,
