@@ -90,6 +90,8 @@ Authorization: token
 | createdAt    | LocalDateTime | Required | 게시글/사진 등록일 |
 | contentIdx   | int           | Required | 게시글 고유 번호   |
 | userIdx      | int           | Required | 회원 고유 번호     |
+| userName     | String        | Required | 회원 닉네임       |
+| userProfile  | String        | Required | 회원 프로필URL    |
 | content      | String        | Required | 게시글 내용        |
 | commentCount | int           | Required | 댓글 갯수          |
 | groupIdx     | int           | Required | 그룹 고유 번호     |
