@@ -51,7 +51,7 @@ Authorization: token
 | 필드          | 타입          | 필수여부 | 설명                                                      |
 | ------------- | ------------- | -------- | --------------------------------------------------------- |
 | feelIdx       | int           | Required | 감정표현 고유 번호                                        |
-| feelType      | int           | Required | 감정표현 타입<br />웃음 0 / 슬픔 1 /<br />놀람 2 / 하트 4 |
+| feelType      | int           | Required | 감정표현 타입<br />웃음 0 / 슬픔 1 /<br />놀람 2 / 하트 3 |
 | createdAt     | LocalDateTime | Required | 감정표현 등록일                                           |
 | userIdx       | int           | Required | 회원 고유 번호                                            |
 | contentIdx    | int           | Required | 게시글 고유 번호                                          |
@@ -211,17 +211,7 @@ Content-Type :application/json
 
 | 필드 | 타입 | 필수여부 | 설명          |
 | ---- | ---- | -------- | ------------- |
-| type | int  | Required | 감정표현 타입 |
-
-```java
-/**	
-*	정의되지 않음
-*	0 : 웃음
-*	1 : 슬픔
-*	2 : 놀람
-*	3 : 하트
-*/
-```
+| type | int  | Required | 감정표현 타입<br />웃음 0 / 슬픔 1 /<br />놀람 2 / 하트 3  |
 
 
 
