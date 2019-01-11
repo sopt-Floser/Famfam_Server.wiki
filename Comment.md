@@ -32,18 +32,49 @@ Authorization: token
     "message": "댓글 조회 성공",
     "data": [
         {
-            "commentIdx": 1,
-            "content": "댓글내용1",
-            "createdAt": "2019-01-04T22:44:27",
+            "commentIdx": 4,
+            "content": "댓글내용2",
+            "createdAt": "2019-01-11T18:29:04",
             "contentIdx": 2,
-            "userIdx": 1
+            "userIdx": 2,
+            "userName": "김민서억",
+            "userProfile": "https://s3.ap-northeast-2.amazonaws.com/resized/origin/747a62256e144335ad5bf33a38e7a3df.jpg"
         },
         {
-            "commentIdx": 2,
-            "content": "댓글내용2",
-            "createdAt": "2019-01-04T22:45:53",
+            "commentIdx": 7,
+            "content": "ㅎㅇ",
+            "createdAt": "2019-01-11T18:36:05",
             "contentIdx": 2,
-            "userIdx": 1
+            "userIdx": 12,
+            "userName": "재휘",
+            "userProfile": null
+        },
+        {
+            "commentIdx": 8,
+            "content": "ㅎㅇ",
+            "createdAt": "2019-01-11T18:40:48",
+            "contentIdx": 2,
+            "userIdx": 12,
+            "userName": "재휘",
+            "userProfile": null
+        },
+        {
+            "commentIdx": 9,
+            "content": "ㅎㅇㅎㅇㅎ",
+            "createdAt": "2019-01-11T18:41:13",
+            "contentIdx": 2,
+            "userIdx": 12,
+            "userName": "재휘",
+            "userProfile": null
+        },
+        {
+            "commentIdx": 11,
+            "content": "댓글",
+            "createdAt": "2019-01-11T18:45:08",
+            "contentIdx": 2,
+            "userIdx": 12,
+            "userName": "재휘",
+            "userProfile": null
         }
     ]
 }
