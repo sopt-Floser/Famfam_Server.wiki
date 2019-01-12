@@ -31,7 +31,7 @@ Authorization: token
     "status": 200,
     "message": "감정표현 조회 성공",
     "data": {
-        "types": [
+        "feelTypes": [
             {
                 "feelIdx": 1,
                 "feelType": 2,
